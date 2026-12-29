@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phrasal Verbs Studio — EPViU Advanced (2e)</title>
+<style>
+  /* ================= DESIGN TOKENS ================= */
+  :root {
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --transition: 0.18s ease;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --bg-elev: #1e293b;
+    --bg-card: #1e293b;
+    --bg-hover: #334155;
+    --bg-input: #0f172a;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --accent-soft: rgba(99, 102, 241, 0.16);
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.16);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.16);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --info: #38bdf8;
+    --info-soft: rgba(56, 189, 248, 0.16);
+    --shadow: 0 8px 24px rgba(0,0,0,0.32);
+  }
+
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-hover: #f1f5f9;
+    --bg-input: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: rgba(79, 70, 229, 0.1);
+    --success: #059669;
+    --success-soft: rgba(5, 150, 105, 0.12);
+    --warning: #d97706;
+    --warning-soft: rgba(217, 119, 6, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.12);
+    --info: #0284c7;
+    --info-soft: rgba(2, 132, 199, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  /* ================= LAYOUT ================= */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+  .header-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 10px rgba(99,102,241,0.35);
+  }
+  .badge-edition {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .search-wrap {
+    flex: 1 1 240px;
+    max-width: 380px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 0.48rem 2.2rem 0.48rem 2.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .search-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+  .search-kbd {
+    position: absolute;
+    right: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.05rem 0.32rem;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .tts-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.2rem 0.45rem;
+  }
+  .tts-controls select {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 0.76rem;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .nav-tabs {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.62rem 0.85rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color var(--transition), border-color var(--transition);
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  .tab-pill {
+    font-size: 0.7rem;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    background: var(--bg-hover);
+    color: var(--text-muted);
+  }
+  .tab-pill.danger { background: var(--danger-soft); color: var(--danger); }
+  .tab-pill.accent { background: var(--accent-soft); color: var(--accent); }
+
+  main {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 2.5rem;
+  }
+  .view { display: none; animation: fadeIn 0.2s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ================= COMPONENTS ================= */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.15rem;
+    box-shadow: var(--shadow);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--bg-hover); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  .btn-success { background: var(--success-soft); border-color: transparent; color: var(--success); }
+  .btn-sm { padding: 0.32rem 0.62rem; font-size: 0.8rem; }
+  .btn-icon {
+    width: 34px; height: 34px; padding: 0; border-radius: 50%;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.9rem;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-card .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+  .stat-card .stat-value { font-size: 1.75rem; font-weight: 700; margin: 0.25rem 0; letter-spacing: -0.02em; }
+  .stat-card .stat-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+  .progress-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bg-hover);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #8b5cf6);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.12rem 0.45rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .tag-N { background: var(--bg-hover); color: var(--text-muted); }
+  .tag-I { background: var(--warning-soft); color: var(--warning); }
+  .tag-F { background: var(--info-soft); color: var(--info); }
+  .tag-type { background: var(--accent-soft); color: var(--accent); text-transform: lowercase; font-family: var(--mono); }
+  .tag-ok { background: var(--success-soft); color: var(--success); }
+
+  /* ================= BROWSER ================= */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .filter-bar select, .filter-bar input {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.65rem;
+    outline: none;
+  }
+  .unit-group-title {
+    margin: 1.25rem 0 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .term-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 0.75rem;
+  }
+  .term-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: border-color var(--transition);
+  }
+  .term-card:hover { border-color: var(--accent); }
+  .term-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .term-title { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+  .term-vi { font-size: 0.9rem; font-weight: 600; color: var(--success); }
+  .term-en { font-size: 0.84rem; color: var(--text-muted); }
+  .term-ex {
+    font-size: 0.83rem;
+    font-style: italic;
+    color: var(--text-muted);
+    background: var(--bg-input);
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+  .star-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    line-height: 1;
+  }
+  .star-btn.starred { color: var(--warning); }
+
+  /* ================= FLASHCARD ================= */
+  .fc-container { max-width: 680px; margin: 0 auto; }
+  .fc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .fc-card {
+    min-height: 310px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    position: relative;
+  }
+  .fc-front-term { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; margin: 0.6rem 0; }
+  .fc-cloze { font-size: 1.2rem; font-weight: 500; line-height: 1.65; margin: 0.8rem 0; }
+  .fc-input {
+    width: 100%;
+    max-width: 340px;
+    margin: 0.5rem auto 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    text-align: center;
+    font-size: 1rem;
+    outline: none;
+  }
+  .fc-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .fc-back {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border);
+    text-align: left;
+  }
+  .fc-ratings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.55rem;
+    margin-top: 1rem;
+  }
+  .rate-btn {
+    padding: 0.65rem 0.4rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    background: var(--bg-card);
+    transition: transform 0.1s ease, background var(--transition);
+  }
+  .rate-btn:active { transform: scale(0.97); }
+  .rate-btn span { font-size: 0.72rem; font-weight: 400; color: var(--text-muted); }
+  .rate-1 { border-color: var(--danger); color: var(--danger); }
+  .rate-1:hover { background: var(--danger-soft); }
+  .rate-2 { border-color: var(--warning); color: var(--warning); }
+  .rate-2:hover { background: var(--warning-soft); }
+  .rate-3 { border-color: var(--success); color: var(--success); }
+  .rate-3:hover { background: var(--success-soft); }
+  .rate-4 { border-color: var(--info); color: var(--info); }
+  .rate-4:hover { background: var(--info-soft); }
+
+  /* ================= QUIZ ================= */
+  .quiz-wrap { max-width: 720px; margin: 0 auto; }
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+    transition: all var(--transition);
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .quiz-opt.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); font-weight: 600; }
+  .quiz-opt.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+  /* ================= FOOTER & TOAST ================= */
+  .app-footer {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.79rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .toast {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    z-index: 99;
+    font-size: 0.86rem;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .muted { color: var(--text-muted); }
+  .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+  .mt-1 { margin-top: 0.5rem; }
+  .mt-2 { margin-top: 1rem; }
+  .mt-3 { margin-top: 1.5rem; }
+  .mb-1 { margin-bottom: 0.5rem; }
+  .mb-2 { margin-bottom: 1rem; }
+  .kbd {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.08rem 0.35rem;
+    background: var(--bg-input);
+    color: var(--text-muted);
+  }
+  @media (max-width: 600px) {
+    .fc-ratings { grid-template-columns: repeat(2, 1fr); }
+    .header-inner { gap: 0.5rem; }
+    .search-wrap { order: 3; max-width: 100%; flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">PV</div>
+      <div>
+        <div>Phrasal Verbs Studio</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);font-weight:500;">EPViU Advanced (2e)</div>
+      </div>
+      <span class="badge-edition">Units 1–32 • 2nd Ed. 2017</span>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearch" placeholder="Tìm cụm từ, tiểu từ (up/off/in...), nghĩa..." autocomplete="off">
+      <span class="search-kbd">/</span>
+    </div>
+
+    <div class="header-actions">
+      <div class="tts-controls" title="Cấu hình phát âm TTS offline">
+        <select id="ttsVoice" aria-label="Giọng đọc">
+          <option value="en-GB">🇬🇧 en-GB</option>
+          <option value="en-US">🇺🇸 en-US</option>
+        </select>
+        <select id="ttsRate" aria-label="Tốc độ đọc">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.15">1.15x</option>
+        </select>
+      </div>
+      <button class="btn btn-icon" id="themeToggle" title="Chuyển chế độ Sáng / Tối">☀️</button>
+    </div>
+  </div>
+
+  <nav class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="dashboard">📊 Tổng quan</button>
+    <button class="tab-btn" data-tab="browser">📚 Kho bài học <span class="tab-pill" id="pillTotal">0</span></button>
+    <button class="tab-btn" data-tab="flashcards">🗂️ Flashcard (SM-2) <span class="tab-pill accent" id="pillDue">0</span></button>
+    <button class="tab-btn" data-tab="exercises">✍️ Bài tập & Kiểm tra</button>
+    <button class="tab-btn" data-tab="errors">⚠️ Ngân hàng lỗi <span class="tab-pill danger" id="pillErrors">0</span></button>
+    <button class="tab-btn" data-tab="sync">🔄 Đồng bộ & Xuất</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= VIEW 1: DASHBOARD ================= -->
+  <section id="view-dashboard" class="view active">
+    <div class="flex-between mb-2">
+      <div>
+        <h1 style="font-size:1.45rem;font-weight:800;letter-spacing:-0.02em;">Bảng điều khiển học tập</h1>
+        <p class="muted" style="font-size:0.88rem;">English Phrasal Verbs in Use Advanced • 6 Sections • 32 Units</p>
+      </div>
+      <button class="btn btn-primary" onclick="startQuickReview()">🚀 Bắt đầu ôn ngay</button>
+    </div>
+
+    <div class="grid-4" id="dashStats"></div>
+
+    <div class="card mt-3">
+      <div class="flex-between mb-2">
+        <h2 style="font-size:1.05rem;font-weight:700;">Tiến độ theo 6 nhóm chương (Sections)</h2>
+        <span class="muted" style="font-size:0.8rem;">Thẻ đã thuộc (interval ≥ 6 ngày)</span>
+      </div>
+      <div id="sectionProgressList" style="display:flex;flex-direction:column;gap:0.9rem;"></div>
+    </div>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <h3 style="font-size:0.98rem;font-weight:700;margin-bottom:0.5rem;">⌨️ Phím tắt nhanh</h3>
+        <div style="font-size:0.84rem;color:var(--text-muted);display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;">
+          <div><span class="kbd">/</span> Tìm kiếm toàn cục</div>
+          <div><span class="kbd">Space</span> Lật thẻ Flashcard</div>
+          <div><span class="kbd">1</span>–<span class="kbd">4</span> Chấm điểm SM-2</div>
+          <div><span class="kbd">S</span> Nghe phát âm TTS</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:0.98rem;font-weight:700;margin-bottom:0.5rem;">ℹ️ Phạm vi dữ liệu</h3>
+        <p style="font-size:0.83rem;color:var(--text-muted);">
+          Dữ liệu đã tích hợp: <strong>Units 1–32</strong> (EPViU Advanced 2nd Ed., 2017, tr. 6–68).
+          Bạn có thể nhập thêm bản bổ sung <em>Units 33–60</em> hoặc gộp với <em>Collins COBUILD Phrasal Verbs Workbook</em> tại mục <strong>Đồng bộ & Xuất</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 2: UNIT BROWSER ================= -->
+  <section id="view-browser" class="view">
+    <div class="filter-bar">
+      <select id="filterSection"><option value="all">Tất cả 6 Sections</option></select>
+      <select id="filterUnit"><option value="all">Tất cả 32 Units</option></select>
+      <select id="filterReg">
+        <option value="all">Register: Tất cả</option>
+        <option value="N">Neutral (N)</option>
+        <option value="I">Informal (I)</option>
+        <option value="F">Formal (F)</option>
+      </select>
+      <select id="filterType">
+        <option value="all">Loại từ: Tất cả</option>
+        <option value="v">v (verb)</option>
+        <option value="3p">3p (3-part verb)</option>
+        <option value="prep">prep (prepositional)</option>
+        <option value="n">n (phrasal noun)</option>
+        <option value="adj">adj (adjective)</option>
+        <option value="idiom">idiom</option>
+        <option value="excl">excl (exclamation)</option>
+      </select>
+      <select id="filterStatus">
+        <option value="all">Trạng thái: Tất cả</option>
+        <option value="new">Chưa học</option>
+        <option value="learning">Đang học</option>
+        <option value="mastered">Đã thuộc</option>
+        <option value="starred">★ Đánh dấu khó</option>
+      </select>
+      <span class="muted" id="browserCount" style="font-size:0.82rem;margin-left:auto;"></span>
+    </div>
+    <div id="browserResults"></div>
+  </section>
+
+  <!-- ================= VIEW 3: FLASHCARDS (SM-2) ================= -->
+  <section id="view-flashcards" class="view">
+    <div class="fc-container">
+      <div class="fc-controls">
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+          <select id="fcUnitSelect" class="btn btn-sm" style="background:var(--bg-card);">
+            <option value="due">Ôn thẻ đến hạn (SM-2)</option>
+            <option value="starred">Chỉ thẻ ★ Đánh dấu khó</option>
+            <option value="all">Tất cả thẻ</option>
+          </select>
+          <select id="fcModeSelect" class="btn btn-sm" style="background:var(--bg-card);">
+            <option value="review">Chế độ: Review</option>
+            <option value="cloze">Chế độ: Typing / Cloze</option>
+          </select>
+        </div>
+        <div class="muted" id="fcProgress" style="font-size:0.84rem;font-weight:600;">0 / 0</div>
+      </div>
+
+      <div id="fcStage"></div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 4: EXERCISES ================= -->
+  <section id="view-exercises" class="view">
+    <div class="quiz-wrap">
+      <div class="flex-between mb-2">
+        <div>
+          <h2 style="font-size:1.25rem;font-weight:800;">Bài tập & Kiểm tra (Units 1–32)</h2>
+          <p class="muted" style="font-size:0.84rem;">Trắc nghiệm & Điền từ bám sát bài tập thực tế trong EPViU Advanced (2e)</p>
+        </div>
+        <div style="display:flex;gap:0.45rem;align-items:center;">
+          <select id="quizModeSelect" class="btn btn-sm" style="background:var(--bg-card);">
+            <option value="all">Tất cả dạng bài</option>
+            <option value="mcq">Chỉ Trắc nghiệm (MCQ)</option>
+            <option value="typing">Chỉ Điền từ (Typing)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="startQuiz()">🔀 Làm lại bộ câu hỏi</button>
+        </div>
+      </div>
+      <div id="quizStage"></div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 5: ERROR BANK ================= -->
+  <section id="view-errors" class="view">
+    <div class="flex-between mb-2">
+      <div>
+        <h2 style="font-size:1.25rem;font-weight:800;">Ngân hàng lỗi (Error Bank)</h2>
+        <p class="muted" style="font-size:0.84rem;">Tự động lưu câu làm sai ở Bài tập & thẻ bấm <strong>Again (1)</strong> ở Flashcard.</p>
+      </div>
+      <div style="display:flex;gap:0.45rem;">
+        <button class="btn btn-primary btn-sm" onclick="practiceErrorBank()">🔁 Luyện lại lỗi sai</button>
+        <button class="btn btn-danger btn-sm" onclick="clearErrorBank()">🗑️ Xóa tất cả</button>
+      </div>
+    </div>
+    <div id="errorBankList"></div>
+  </section>
+
+  <!-- ================= VIEW 6: SYNC & EXPORT ================= -->
+  <section id="view-sync" class="view">
+    <div class="grid-2">
+      <!-- Anki Export -->
+      <div class="card">
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:0.35rem;">📤 Xuất Anki (CSV / TSV)</h3>
+        <p class="muted" style="font-size:0.83rem;margin-bottom:0.85rem;">Chuẩn UTF-8 BOM, không lỗi font tiếng Việt trên Excel/Sheets/Anki. Sẵn sàng dùng với AwesomeTTS & FSRS.</p>
+        <div style="display:flex;flex-direction:column;gap:0.65rem;">
+          <label style="font-size:0.83rem;">Phạm vi:
+            <select id="exportAnkiScope" class="btn btn-sm" style="width:100%;margin-top:0.25rem;background:var(--bg-input);"></select>
+          </label>
+          <label style="font-size:0.83rem;">Định dạng cột:
+            <select id="exportAnkiFormat" class="btn btn-sm" style="width:100%;margin-top:0.25rem;background:var(--bg-input);">
+              <option value="review">Review (Front | Back | Example | Register | Unit | Tags)</option>
+              <option value="cloze">Cloze / Type Answer (ClozeText | Answer | EN_Def | VI_Def | Example | Tags)</option>
+            </select>
+          </label>
+          <div style="display:flex;gap:0.5rem;margin-top:0.25rem;">
+            <button class="btn btn-primary" onclick="exportAnki('csv')">⬇️ Tải CSV</button>
+            <button class="btn" onclick="exportAnki('tsv')">⬇️ Tải TSV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Obsidian Export -->
+      <div class="card">
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:0.35rem;">📝 Xuất Obsidian Markdown (.md)</h3>
+        <p class="muted" style="font-size:0.83rem;margin-bottom:0.85rem;">Có YAML frontmatter (<code>book</code>, <code>edition</code>, <code>unit</code>, <code>tags</code>), bảng từ vựng và callout bài tập.</p>
+        <div style="display:flex;flex-direction:column;gap:0.65rem;">
+          <label style="font-size:0.83rem;">Phạm vi:
+            <select id="exportObsidianScope" class="btn btn-sm" style="width:100%;margin-top:0.25rem;background:var(--bg-input);"></select>
+          </label>
+          <button class="btn btn-primary mt-1" onclick="exportObsidian()">⬇️ Tải file .md</button>
+        </div>
+      </div>
+
+      <!-- JSON Backup & Merge -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:0.35rem;">🔄 Sao lưu & Gộp dữ liệu JSON (Merge Slot)</h3>
+        <p class="muted" style="font-size:0.83rem;margin-bottom:0.85rem;">
+          Sao lưu tiến độ SM-2, streak, đánh dấu sao, ngân hàng lỗi. Hỗ trợ <strong>Module Slot</strong> để nhập thêm <em>Units 33–60</em> hoặc gộp bộ dữ liệu <em>Collins COBUILD Phrasal Verbs Workbook</em> mà không mất tiến độ cũ.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <button class="btn btn-primary" onclick="exportJSON()">💾 Xuất Backup JSON</button>
+          <label class="btn" style="cursor:pointer;">
+            📥 Nhập & Gộp JSON (Merge)
+            <input type="file" id="importJsonFile" accept=".json" style="display:none;" onchange="importJSON(event)">
+          </label>
+          <button class="btn btn-danger" onclick="resetAllProgress()" style="margin-left:auto;">⚠️ Đặt lại tiến độ</button>
+        </div>
+        <div id="customDeckInfo" class="mt-2 muted" style="font-size:0.8rem;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <strong>Thông báo minh bạch:</strong> Dữ liệu đã tích hợp: <em>Units 1–32 (EPViU Advanced 2nd Ed., 2017, tr. 6–68)</em>.
+  Units 33–60, Key gốc (tr. 126–161) và Mini Dictionary (tr. 162–190) chưa có trong bản PDF được trích xuất; đáp án bài tập Units 1–31 hiện được đối chiếu trực tiếp từ lý thuyết trang trái — có thể nhập bản bổ sung qua nút JSON Import.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   1. COMPRESSED DATA — ALL 32 UNITS (EPViU Advanced 2nd Ed., 2017)
+   Format per line: term|type|register|en_def|vi_def|example
+   ===================================================================== */
+const RAW_SECTIONS = [
+  { id: 1, title: "Section 1: Learning about phrasal verbs", units: [1,2,3,4] },
+  { id: 2, title: "Section 2: Interesting aspects of phrasal verbs", units: [5,6,7,8] },
+  { id: 3, title: "Section 3: Key particles", units: [9,10,11,12,13,14,15] },
+  { id: 4, title: "Section 4: Concepts", units: [16,17,18,19,20,21] },
+  { id: 5, title: "Section 5: Functions", units: [22,23,24,25,26,27,28,29,30] },
+  { id: 6, title: "Section 6: Work, study and finance", units: [31,32] }
+];
+
+const RAW_UNITS = [
+  { u: 1, s: 1, title: "Phrasal verbs: what are they and how are they used?", pages: "tr. 6–7", data: `
+come across|v|N|encounter; find by chance|tình cờ bắt gặp|You can come across a new phrasal verb or you can encounter it.
+pick up|v|N|acquire (language, habits); lift; improve (weather/economy); catch (signal); buy bargain; collect sb|học lỏm; nhặt; khá lên; bắt sóng; đón ai|You can pick up a language or you can acquire it.
+get on with|3p|N|have a friendly relationship / continue|hòa thuận với / tiếp tục|As in get on with or look forward to.
+look forward to|3p|N|be excited about something future|mong chờ|Look forward to is a three-part phrasal verb.
+get by|v|I|manage with what you have|xoay xở đủ sống|I'll get by with a little help from my friends.
+hold back|v|N|prevent progress or development|kìm hãm, ngăn cản|Country's misplaced pride holds back its democracy.
+hold out for|3p|N|wait and demand a specific result|cố giữ/chờ để đạt được|England holds out for a draw.
+add up|v|N|calculate total sum|cộng lại, tính tổng|Turner adds up likely cost of pensions.
+take up|v|N|start a new hobby or activity|bắt đầu (sở thích)|I decided to take up gardening.
+read up on|3p|N|read a lot to learn about a subject|đọc tìm hiểu kỹ về|I took out a subscription and read up on the subject.
+plant out|v|N|put young plants in ground outdoors|trồng ra ngoài vườn|The best time to plant flowers out for the summer.
+set off|v|N|start a journey|khởi hành|We set off early to avoid the rush hour.
+catch up on|3p|N|do work you missed earlier|làm bù việc tồn đọng|I have to catch up on my coursework this weekend.
+fall behind|v|N|fail to keep pace with others/schedule|tụt lại phía sau|I've fallen behind a bit.
+hand in|v|N|submit homework/essay|nộp bài|I have to hand one essay in on Tuesday.` },
+
+  { u: 2, s: 1, title: "Grammar of phrasal verbs", pages: "tr. 8–9", data: `
+knock down|v|N|demolish a building (transitive)|phá dỡ|They're knocking down the old hotel.
+sort out|v|N|fix or resolve a problem (transitive)|giải quyết, sửa chữa|The plumber soon sorted out the shower problem.
+branch off|v|N|go in another direction (intransitive)|rẽ nhánh|The path branched off to the river.
+die away|v|N|gradually fade (intransitive)|nhỏ dần rồi tắt|The noise of the train died away.
+freeze over|v|N|become covered with ice (intransitive)|đóng băng bề mặt|In the winter the lake froze over.
+move up|v|N|promote to higher class/level (trans/intrans)|lên lớp, thăng cấp|The teacher moved them up to a higher class.
+drop off|v|N|leave sb somewhere (trans) / fall asleep (intrans)|thả ai xuống / ngủ gật|I can drop you off at the station. / I dropped off.
+associate with|v|N|connect two things in mind (2 objects)|liên tưởng với|I always associate that song with our holiday in Jamaica.
+deprive of|v|N|prevent from having (2 objects)|tước đoạt|Playing tennis deprived her of her youth.
+mark down|v|N|give a lower grade (separable)|chấm điểm thấp hơn|The teacher marked the student down.
+cut off|v|N|disconnect supplies (long obj after particle)|cắt đứt (điện/nước/liên lạc)|The accident cut off domestic and industrial water supplies.
+contend with|prep|N|deal with difficult situation (inseparable)|đối mặt, vật lộn với|We've had to contend with a lot of problems lately.
+put up with|3p|N|tolerate|chịu đựng|I will not put up with such bad behaviour.
+look down on|3p|N|despise, consider inferior|coi thường|Jason has no right to look down on me.
+face up to|3p|N|accept an unpleasant reality|đối diện, chấp nhận|You have to face up to the fact.` },
+
+  { u: 3, s: 1, title: "Phrasal nouns", pages: "tr. 10–11", data: `
+standby|n|N|ready to be used if necessary|dự phòng, trực chiến|We're keeping the old equipment as a standby.
+letdown|n|N|disappointment|sự thất vọng|It turned out to be a terrible letdown.
+back-up|n|N|support / technical help|hỗ trợ, dự phòng|Nicholas can provide technical back-up.
+warm-up|n|N|preparation before main event|màn khởi động|The comedian did the warm-up for the studio audience.
+onset|n|N|start of something unpleasant (v: set in)|sự khởi phát (điều xấu)|The match was halted by the onset of torrential rain.
+input|n|N|contribution, ideas|ý kiến đóng góp|We'd value your input.
+overkill|n|N|more than needed|quá mức cần thiết|Adding more decorations would be overkill.
+walk-on|n|N|small silent part in a play|vai quần chúng không lời|A walk-on part in a play.
+stowaway|n|N|person hiding to travel secretly|người trốn vé đi lậu|Stowaway found on plane.
+stand-off|n|N|failure to reach agreement|thế bế tắc|Stand-off in trade talks.
+walkout|n|N|strike, workers leaving|cuộc đình công|Walkout at car factory.
+comeback|n|N|return to success|sự trở lại|Singer stages a comeback.
+breakdown|n|N|collapse of talks or machine|sự đổ vỡ / hỏng hóc|Breakdown in strike talks.
+buyout|n|N|purchase of company by managers|mua lại công ty|Management buyout for high street chain.
+start-up|n|N|new business venture|doanh nghiệp khởi nghiệp|Help for business start-ups.
+build-up|n|N|increase in size or strength|sự tăng cường|Military build-up continues.
+knockabout|n|I|informal game of sport|trận đá vui, không chính thức|We didn't have a real game, just a knockabout.
+toss-up|n|I|two equally likely outcomes|tỷ lệ 50-50, khó đoán|I don't know. It's a toss-up.` },
+
+  { u: 4, s: 1, title: "Phrasal adjectives", pages: "tr. 12–13", data: `
+ongoing|adj|N|continuing (from go on)|đang diễn ra|We've had an ongoing problem with the computer system.
+worn out|adj|N|damaged through use / exhausted|cũ sờn / kiệt sức|She was wearing old, worn-out shoes.
+broken-down|adj|N|stopped working|bị hỏng|In our garage we've got an old broken-down fridge.
+outdated|adj|N|obsolete, old-fashioned|lỗi thời|That way of thinking is very outdated.
+overpriced|adj|N|too expensive|giá quá đắt|The restaurant was really overpriced.
+outgoing|adj|N|friendly, extrovert|hòa đồng, hướng ngoại|I'm an outgoing sort of person.
+off-putting|adj|N|making you dislike or avoid sth|gây khó chịu, kém hấp dẫn|I find the idea of a desk job quite off-putting.
+outspoken|adj|N|candid, expressing opinions freely|thẳng thắn|I've always been very outspoken.
+watered-down|adj|N|diluted, made less strong|làm dịu đi, giảm sức nặng|I would never accept any watered-down proposals.
+tired out|adj|N|exhausted|mệt nhoài|I always feel completely tired out.
+downcast|adj|N|sad and depressed|chán nản, ủ rũ|I always feel quite downcast every Monday.
+go-ahead|adj|N|dynamic, enterprising|năng động, tiến bộ|A more go-ahead company.
+forthcoming|adj|N|happening soon / willing to talk|sắp tới / cởi mở chia sẻ|Forthcoming events at the City Stadium.
+live-in|adj|N|living in the employer's home|ở tại chỗ|Live-in nanny wanted for 3-year-old.
+built-in|adj|N|permanently fitted inside|tích hợp sẵn, âm tường|Built-in fridge, freezer and satellite TV.
+foldaway|adj|N|designed to fold and store easily|gấp gọn được|Cosy one-room flat with foldaway bed.` },
+
+  { u: 5, s: 2, title: "Collocation and phrasal verbs", pages: "tr. 14–15", data: `
+pore over|prep|N|study carefully (books, documents, lists)|nghiên cứu kỹ (tài liệu)|Pore over a document / manuscript / list of names.
+be riddled with|v|N|full of sth bad (problems, disease, holes)|đầy rẫy (vấn đề/bệnh tật)|The plan was riddled with problems.
+ease off / up|v|N|lessen (rain, traffic, wind, pain)|dịu bớt, giảm bớt|The rain has eased off/up now.
+hit on|prep|N|discover good idea/solution|nảy ra (ý tưởng/giải pháp hay)|We hit on a good idea / the solution.
+go off|prep|N|stop liking (person, food, series)|hết thích, chán|I've really gone off Sienna / cheese recently.
+keep in with|3p|N|stay friendly with (useful person)|giữ quan hệ tốt với|I'd advise you to keep in with the boss.
+stream into|v|N|enter in large continuous numbers (water/people)|tuôn vào, đổ xô vào|People were streaming into the meeting.
+dash off|v|I|leave quickly (people only)|vội vã rời đi|I have to dash off. I have a meeting in ten minutes.
+sail through|prep|N|pass challenging test/situation easily|vượt qua dễ dàng|He just sailed through his exams.
+hanker after|prep|N|desire sth you cannot or shouldn't have|khao khát (thứ khó có được)|I was always hankering after an easier life.` },
+
+  { u: 6, s: 2, title: "Register", pages: "tr. 16–17", data: `
+put forward|v|N|propose (neutral vs Latin formal propose)|đề xuất|You can put forward or propose an idea.
+be gunning for|v|I|be trying to cause trouble for sb (continuous)|đang nhắm vào gây khó dễ|Sophie's gunning for me.
+muck up|v|I|spoil, do very badly|làm hỏng bét|I mucked up an important deal yesterday.
+gang up with|3p|I|form a group to act against sb|cấu kết, hùa nhau chống lại|Tim's ganged up with her now too.
+hang around|v|I|spend time idly with sb/somewhere|la cà, tụ tập|They hang around together in every break.
+shoot down|v|I|criticise an idea strongly|bác bỏ, chỉ trích gay gắt|If Sophie doesn't shoot down one of my ideas, Tim does.
+be asking for trouble|v|I|behave in a way sure to cause problems|tự chuốc rắc rối|They're asking for trouble, aren't they?
+couldn't ask for|v|I|could not find anything better|không thể đòi hỏi tốt hơn|I couldn't ask for a better boss.
+accede to|prep|F|agree to (request/demand)|chấp thuận, đồng ý|The authorities finally acceded to his request.
+attend to|prep|F|deal with (request/matter)|xử lý, giải quyết|We will attend to your request in due course.
+ascribe to|v|F|explain as caused by|quy cho, cho là do|He ascribes his success to hard work.
+predispose to|v|F|make more likely to suffer/do|làm dễ mắc/có khuynh hướng|The gene may predispose a person to heart disease.
+preside over|prep|F|be in charge of (inquiry/meeting)|chủ trì|James Hansen is to preside over the inquiry.
+bear on|prep|F|be connected/relevant to|có liên quan tới|New facts bear on the Smith case.
+call on|prep|F|use/draw upon (strength, ingenuity)|huy động, vận dụng|The castaways had to call on all their strength.
+want for|prep|F|need, lack (usually negative)|thiếu thốn|The princess had never wanted for anything.` },
+
+  { u: 7, s: 2, title: "Meaning and metaphor", pages: "tr. 18–19", data: `
+run over|v|N|1) hit by vehicle; 2) exceed time; 3) read quickly|cán qua / kéo dài lố giờ / xem lướt|The meeting ran over so I missed my train.
+brush off|v|N|remove dust / refuse to listen seriously|phủi bụi / gạt phắt đi|The boss just brushed him off.
+shoot up|v|N|rise rapidly and sharply|tăng vọt|The price of petrol has shot up this year.
+dive into|prep|N|start suddenly without thinking|lao vào (làm vội vàng)|I don't want to just dive into a new job.
+hit out at|3p|N|strongly criticise (journalism)|công kích mạnh mẽ|The opposition leader hit out at the tax proposals.
+spur on|v|N|encourage to go faster/try harder|thúc đẩy, khích lệ|My success in the exam spurred me on.
+stand by|v|N|watch without taking action|khoanh tay đứng nhìn|Don't just stand by and let others have all the fun.
+strike out|v|N|start doing sth new independently|tự lập, khởi sự con đường riêng|It's time to strike out on your own.
+sweep aside|v|N|dismiss objections/inhibitions|gạt bỏ hoàn toàn|Sweep aside all your inhibitions.
+boil down to|3p|N|essentially be a matter of|rút cục lại là, quy về|It all boils down to whether you take control.
+drag away from|v|N|pull reluctantly away|dứt ra một cách miễn cưỡng|Drag yourself away from domestic responsibilities.
+eat into|prep|N|use up time/money gradually|ngốn dần, ăn mòn|Doing everything is eating into all your free time.
+soldier on|v|N|continue bravely despite difficulty|kiên trì vượt khó|You can't be expected to soldier on alone.
+fish out|v|N|pull out from bag/pocket after searching|móc ra, lôi ra|She fished out an old photograph.
+drink in|v|N|enjoy/absorb atmosphere or words|tận hưởng trọn vẹn, say sưa nghe|Just drinking in the atmosphere.
+glued to|adj|N|unable to stop watching|dán mắt vào|He spends hours glued to his computer.
+nose around|v|I|look around curiously|đi ngó nghiêng, sục sạo|We were just nosing around in an antique shop.
+flood into|v|N|enter in huge numbers|đổ xô vào|People were flooding into the stadium.` },
+
+  { u: 8, s: 2, title: "Idioms using phrasal verbs", pages: "tr. 20–21", data: `
+throw the baby out with the bathwater|idiom|N|discard good parts with bad parts|vứt cả thứ tốt lẫn thứ xấu|Persuaded her not to throw the baby out with the bathwater.
+let off steam|idiom|N|release strong pent-up feelings|xả hơi, giải tỏa bức xúc|Need an evening out to let off steam.
+take the sting out of|idiom|N|make sth unpleasant less painful|làm dịu bớt sự khó chịu|Took the sting out of it with a Christmas bonus.
+cut off your nose to spite your face|idiom|N|harm yourself out of anger|giận quá mất khôn, tự hại mình|Resigning might be cutting off her nose to spite her face.
+run rings round sb|idiom|N|outwit easily|vượt mặt, qua mặt dễ dàng|She can usually run rings round anyone.
+turn up the heat|idiom|N|increase pressure/intensity|tăng áp lực, thúc ép|Joey's beginning to turn up the heat in our relationship.
+get on like a house on fire|idiom|I|immediately like each other very much|hợp cạ ngay lập tức|We got on like a house on fire.
+put down roots|idiom|N|settle permanently in one place|an cư, bén rễ|I don't feel ready to put down roots yet.
+make up your mind|idiom|N|decide|quyết định|I can't make up my mind.
+get off on the wrong foot|idiom|N|start badly|khởi đầu không suôn sẻ|I got off on the wrong foot by deleting client info.
+get your act together|idiom|I|get organised effectively|chấn chỉnh lại tác phong|I've got my act together now.
+go round in circles|idiom|N|waste effort with no progress|loay hoay giậm chân tại chỗ|I appear to be going round in circles.
+dig your heels in|idiom|N|stubbornly refuse to change/agree|cứng đầu khăng khăng|You dig your heels in and don't try to change.
+put in a good word for|idiom|N|recommend sb to authority|nói đỡ, giới thiệu tốt|Stan would put in a good word for me.
+clean up your act|idiom|I|start behaving better|sửa đổi hành vi tốt hơn|Stan needs to clean up his act too.
+make up for lost time|idiom|N|compensate for earlier delay|bù đắp thời gian đã mất|Start making up for lost time soon.
+come into your own|idiom|N|become very successful/shine|phát huy đúng sở trường|Just give me authority and I'll come into my own.
+wake up to|3p|N|become realistic about a fact|tỉnh ngộ, nhận ra thực tế|Wake up to the fact.
+pull out all the stops|idiom|N|make maximum possible effort|dốc hết sức lực|Unless you pull out all the stops.` },
+
+  { u: 9, s: 3, title: "Around and about", pages: "tr. 22–23", data: `
+lie around/about|v|I|left untidily in various places|nằm vương vãi|Books lying around everywhere in the room.
+fly around/about|v|I|spread quickly (rumours)|lan truyền râm ran|Rumours have been flying around the staffroom.
+get around/about|v|I|spread (news)|lan đi khắp nơi|It amazes me how news gets around.
+boss around/about|v|I|frequently give orders to sb|sai vặt, ra lệnh liên tục|Tired of being bossed around.
+ask around|v|I|ask several people for info (around only)|hỏi thăm xung quanh|I have asked around here and there.
+run around after|3p|I|do lots of tasks for sb (around only)|chạy đôn chạy đáo phục vụ|Sick of running around after you-know-who.
+float about/around|v|I|be somewhere nearby, hard to find|nằm đâu đó quanh đây|My copy's floating about here somewhere.
+potter about/around|v|I|spend time doing small pleasant jobs|làm việc vặt thư thả|Just pottering about at home.
+switch around/about|v|N|exchange positions|đổi chỗ cho nhau|We switched our classrooms around.
+play around/about|v|I|behave stupidly/not seriously|nghịch ngợm, đùa nhây|Children! Stop playing around!
+bang about/around|v|I|make loud noises moving heavy things|gây ồn lạch cạch, uỳnh uỳnh|Neighbours banging about next door.
+clown around/about|v|I|act in a silly way|làm trò hề|Theo was clowning around at the party.
+skirt around|prep|N|avoid discussing difficult issue (around only)|lảng tránh, nói vòng vo|Politicians often skirt around the truth.
+work around|prep|N|organise to bypass a problem (around only)|xoay xở né/vượt qua trở ngại|We can work around it in some way.` },
+
+  { u: 10, s: 3, title: "Down", pages: "tr. 24–25", data: `
+come down|v|N|offer/agree to a lower price|giảm giá|Did he come down on the price?
+knock down|v|N|persuade sb to lower price|ép giảm giá, mặc cả bớt|I knocked him down by £100.
+slam down|v|N|put down forcefully in anger|đập mạnh xuống|You slammed the catalogue down.
+turn down|v|N|reduce volume/heat; refuse|vặn nhỏ; từ chối|Why didn't you turn the volume down?
+shout down|v|N|shout so speaker cannot be heard|la ó át tiếng|People at the front were shouting him down.
+pin down|v|N|force sb to stay flat by holding|đè giữ chặt xuống đất|Two police officers pinned the robber down.
+tie down|v|N|fasten with ropes / restrict freedom|buộc chặt / trói buộc tự do|He hates the idea of being tied down.
+go down|v|N|stop working (computer system)|sập, ngừng hoạt động|The computer system is always going down.
+shut down|v|N|turn off computer/machines|tắt máy, đóng cửa|Before you shut the computer down.
+get sb down|v|N|make sb feel depressed|làm nản lòng, buồn bã|This rain is getting me down.
+put down for / to|v|N|write sb's name on a list for sth|ghi tên đăng ký|Put her down for a copy of the report.
+gun down|v|N|shoot dead or seriously injure|bắn hạ|Terrorists gunned down their victims.
+put down|v|N|euthanise sick animal|tiêm nhân đạo (thú cưng)|We had to have our old dog put down.
+come down to|3p|N|be passed through generations|lưu truyền lại|The legend has come down to us.
+go down in history|v|N|be remembered in history|đi vào lịch sử|This will go down in history.
+go down well|v|N|be well received|được đón nhận tốt|My workshop went down really well.` },
+
+  { u: 11, s: 3, title: "In", pages: "tr. 26–27", data: `
+show in|v|N|lead a visitor inside|dẫn vào trong|I've asked David to show her in.
+usher in|v|F|begin/cause a new era or changes|mở ra (kỷ nguyên mới)|Helped to usher in a new era.
+bring in|v|N|generate (profits/business)|mang lại (lợi nhuận)|It's been bringing in good profits.
+cash in on|3p|N|profit from situation/rival's problem|tranh thủ kiếm lời từ|Cash in on the recent crash of a rival.
+set in|v|N|begin and likely continue (bad weather/recession)|bắt đầu kéo đến|With an economic recession setting in now.
+fit in|v|N|be compatible/match smoothly|phù hợp, khớp với|Fits in better with the rest of our range.
+factor in|v|N|include in calculations/planning|tính đến yếu tố|Factor in the loss of a major client.
+come in|v|N|join/interrupt discussion|tham gia, xen lời|Can I come in here, Dominic?
+build in|v|N|include as permanent feature|tích hợp sẵn|Build in an automatic upgrade system.
+pitch in|v|I|help with work|chung tay phụ giúp|I said I'd pitch in.
+boxed in|adj|N|restricted, lacking freedom|bị gò bó, đóng khung|Don't want to become boxed in by our own systems.
+cut in|v|N|interrupt speaker|ngắt lời|Sorry to cut in, Dominic.
+squash in|v|I|squeeze into small space|chen vào chỗ chật|Can you squash in there somewhere?
+let in|v|N|allow light/air/water to enter|cho lọt vào|They're still letting a lot of light in.
+lead-in|n|N|something introducing a main topic|phần dẫn nhập|Use this presentation as a lead-in.` },
+
+  { u: 12, s: 3, title: "Off", pages: "tr. 28–29", data: `
+kick off|v|N|remove shoes with feet; (I) start meeting|đá văng giày / bắt đầu họp|I kicked off my shoes. / Meeting kicks off at 2.
+shake off|v|N|lose pursuer/illness|cắt đuôi, rũ bỏ|Try and shake off the police car.
+work off|v|N|get rid of stress/frustration by exercise|giải tỏa bằng vận động|Long walk to work off my frustration.
+shrug off|v|N|dismiss problem as unimportant|gạt bỏ, xem nhẹ|He'll shrug off any problem.
+be cut off|v|N|isolated socially/geographically|bị cô lập, cách biệt|My office is quite cut off.
+cut off|v|N|stop providing supplies/utilities|cắt điện/nước/viện trợ|They cut off our electricity.
+split off|v|N|separate from main group|tách nhóm riêng|Two climbers split off from the group.
+back off|v|I|stop interfering|lùi lại, đừng can thiệp|I told her to back off.
+have sth off|v|N|take time away from work|nghỉ phép|I had a week off last June.
+cordon off|v|N|block area with barrier/rope|phong tỏa khu vực|Police have cordoned off the area.
+start sb off|v|N|help sb begin a task|hướng dẫn khởi đầu|Fill in the first line to start you off.
+round off|v|N|end nicely/complete|khép lại, kết thúc|We rounded off the meal with coffee.
+finish sb off|v|N|exhaust/defeat sb completely|làm kiệt sức, hạ gục|That boring meeting just finished me off.
+switch off|v|N|stop paying attention / relax|tắt não nghỉ ngơi|Nice to just switch off at the weekend.
+leave off|v|I|stop doing sth annoying|ngừng lại ngay|Leave off playing his new guitar.
+shove off|v|I|go away (rude/angry)|biến đi|Told his younger sister to shove off.
+show off|v|N|boastfully display sth|khoe khoang|Show her new bike off.
+ticking off|n|N|reprimand, scolding|sự khiển trách|Gave the receptionist a ticking off.` },
+
+  { u: 13, s: 3, title: "On", pages: "tr. 30–31", data: `
+hinge on|prep|N|depend completely on|phụ thuộc hoàn toàn vào|Everything hinges on the referendum result.
+hang on|prep|N|depend crucially on|lệ thuộc sống còn vào|Future prosperity hangs on this day.
+ride on|prep|N|depend critically on outcome|đặt cược vào, tùy thuộc vào|Everything rides on securing a Yes vote.
+harp on|v|N|talk repeatedly in irritating way|nhắc đi nhắc lại phát bực|Stop harping on about Kian.
+keep on|v|N|continue persistently (often nagging)|cứ cằn nhằn mãi|Don't keep on about the garden!
+go on (and on)|v|N|continue talking tediously|lải nhải mãi|Went on and on about punctuality.
+ramble on|v|N|talk/write lengthily and boringly|nói lan man|She'll ramble on for hours.
+drone on|v|N|talk tediously in monotone voice|nói đều đều gây buồn ngủ|He droned on for hours.
+read on|v|N|continue reading|đọc tiếp|As he read on, he realised its importance.
+press on|v|N|continue determinately|tiếp tục đẩy mạnh|She will press on with plans.
+live on|v|N|continue to exist/be remembered|sống mãi, tồn tại|Her memory will live on.
+dwell on|prep|N|think/talk too long about past/bad thing|sa đà, day dứt về|Dwelling on the past all the time.
+happen on|prep|N|find by chance|tình cờ phát hiện|Happened on the lost manuscript.
+focus on|prep|N|direct attention to|tập trung vào|Focused his attention on the text.
+frown on|prep|N|disapprove of|không tán thành|Home schooling was often frowned on.
+spring sth on sb|v|N|surprise sb with unexpected news/rule|bất ngờ tung ra tin/quy định|Spring a new piece of legislation on parents.
+lead sb on|v|N|encourage sb to do wrong/foolish thing|xúi giục, dẫn dắt sai|Admits that friends led her on.` },
+
+  { u: 14, s: 3, title: "Out", pages: "tr. 32–33", data: `
+kick out|v|I|force to leave|đuổi ra ngoài|I suppose they may kick me out.
+want out|v|N|wish to leave organisation/relationship|muốn rút lui, thoát khỏi|I've had enough and I want out.
+count sb out|v|N|exclude from plan|đừng tính tôi vào|Count me out! I'm far too tired.
+jut out|v|N|stick out beyond edge|nhô ra ngoài|The chalet roof juts out.
+pick out|v|N|select from a group|chọn lựa ra|The woman picked out a kitten.
+spread out|v|N|open/lay across wide area|trải rộng ra|We spread our wet clothes out.
+share out|v|N|distribute equally|chia đều cho mọi người|Share them out among all the children.
+go out|v|N|stop burning (fire/light)|tắt ngúm|The campfire still hadn't gone out.
+clean sb out|v|I|steal/take everything from sb|khoắng sạch đồ đạc/tiền|The burglars completely cleaned us out.
+test out|v|N|trial in real-world setting|thử nghiệm thực tế|Test the product out in the market.
+drop out|v|N|quit before finishing (school/race)|bỏ cuộc giữa chừng|The runner dropped out halfway.
+lash out|v|N|criticise/attack angrily|chỉ trích gay gắt, nổi đóa|Sofia lashed out at me yesterday.
+yell out|v|N|shout loudly suddenly|hét lớn bất ngờ|I heard someone yell out.
+draw out|v|N|prolong unnecessarily|kéo dài lê thê|Draw meetings out by talking so much.
+sort out|v|N|resolve mess/restore order|dọn dẹp, chấn chỉnh|Sort out the personnel problems.` },
+
+  { u: 15, s: 3, title: "Up", pages: "tr. 34–35", data: `
+finish up|v|N|complete eating/doing|ăn/làm cho hết|Finish up your breakfast.
+wrap up|v|I|finish an activity/meeting|kết thúc buổi họp/công việc|Let's wrap up the discussion now.
+lift up|v|N|raise upward|nhấc lên|Could you lift the table up?
+pick up|v|N|lift from floor (not pick flowers!)|nhặt lên từ sàn|Pick all your toys up from the floor.
+propped up|adj|N|supported upright|được kê/tựa thẳng lên|Lying propped up on a pillow.
+shore up|v|N|strengthen failing system/economy|chống đỡ, củng cố|New measures to shore up the economy.
+pep up|v|I|make livelier/more interesting|tăng sức sống, làm đậm đà|Add garlic to pep it up a bit.
+jazz up|v|I|make more attractive/colourful|làm sống động, bắt mắt hơn|We jazzed up our all-white kitchen.
+land up|v|I|end up unexpectedly|rơi vào cảnh (không định trước)|Lands up in trouble with his girlfriend.
+blow up|v|N|exaggerate; enlarge photo; inflate|thổi phồng, phóng to|Story is blown up out of proportion.
+open up|v|N|make accessible/create possibilities|mở cửa, mở ra cơ hội|Has opened up since the death of its ruler.
+split up|v|N|divide into smaller parts/groups|chia tách, tan rã|Splitting up into rival republics.
+stick up|v|N|protrude upward|nhô thẳng lên|Pointed stones sticking up from the lake.
+show up|v|N|become visible|hiện rõ ra|What shows up in the images.
+stand up|v|N|remain valid under scrutiny|đứng vững, có cơ sở|Theories no longer stand up.
+pick up on|3p|N|notice and react to|để ý và khai thác|Picks up on recent rumours.
+buy up|v|N|buy entire supply|mua gom toàn bộ|Buy up the world's supply of silicon.
+set up|v|N|arrange (interview/meeting/system)|thu xếp, thiết lập|Set up an interview.` },
+
+  { u: 16, s: 4, title: "Time", pages: "tr. 36–37", data: `
+come around|v|N|recur regularly|lại đến (định kỳ)|The sales conference will be coming around soon.
+hurry along|v|N|make sth/sb move faster|hối thúc đẩy nhanh|Start hurrying those sales reports along.
+come up|v|N|be about to happen soon|sắp diễn ra|The conference is coming up again.
+slip away|v|N|pass quickly (time)|trôi vụt qua|This last year seems to have slipped away!
+lead up to|3p|N|in period before event begins|chuẩn bị trước thềm|An awful lot to do leading up to the conference.
+break up|v|N|make period more varied/interesting|đổi gió, làm đỡ nhàm chán|At least it breaks things up.
+pass sb by|v|N|go unnoticed/miss out|trôi qua mà không để ý|That completely passed me by.
+get on|v|I|grow late (BrE/AusE: time's getting on)|trễ rồi|Time's getting on a bit now.
+spin out|v|N|prolong unnecessarily|kéo dài câu giờ|I'm not going to spin this out.
+pull your socks up|idiom|N|make effort to improve|chấn chỉnh, cố gắng hơn|You're going to have to pull your socks up.
+set aside|v|N|dedicate time/money for one purpose|dành riêng ra|Set aside the next fortnight just for revision.
+free up|v|N|make time/money available|giải phóng quỹ thời gian/tiền|Free up some time by cancelling sport.
+hold over|v|N|postpone to a later date|hoãn lùi sang sau|Matches will be held over until exams finish.
+fit in|v|N|squeeze into schedule|sắp xếp xen kẽ kịp|Fit revision in around sport commitments.
+put back|v|N|delay/postpone|lùi lịch|Putting back these matches won't cause problems.
+set back|v|N|delay progress/schedule|làm chậm tiến độ|Mustn't set schedules back by more than two weeks.
+fritter away|v|N|waste time/money trivially|phung phí|No more frittering time away.
+get down to|3p|N|start serious work|bắt tay làm nghiêm túc|Get down to some serious work.` },
+
+  { u: 17, s: 4, title: "Cause and effect", pages: "tr. 38–39", data: `
+point to|prep|F|indicate likelihood|chỉ ra, ám chỉ|Recent events point to a failure of government.
+put down to|3p|N|attribute problem to cause|quy cho là do|This failure can be put down to reluctance.
+result in|prep|F|cause as outcome|dẫn tới kết quả|Resulted in a situation where...
+contribute to|prep|F|help cause|góp phần vào|Contributes to a general atmosphere.
+add up|v|I|make logical sense (slightly informal)|hợp lý, ăn khớp|His explanation just does not add up.
+attribute to|v|F|say sth is caused by|cho là nguyên nhân bởi|Attributes recent rises to recession.
+stem from|prep|F|originate from|bắt nguồn từ|The problem stems from longer-term neglect.
+come out of|3p|F|emerge as result of process|nảy sinh ra từ|Nothing seems to have come out of this enquiry.
+rebound on|prep|F|backfire badly on originator|phản tác dụng lên chính mình|Reforms have rebounded on the government.
+be rooted in|v|F|be based on/deeply caused by|bắt rễ từ|Rooted in a deep-seated elitism.
+account for|prep|F|explain the reason for|giải thích cho, chiếm|Accounts for the fact that inequality has grown.
+impact on|prep|F|have noticeable effect on|tác động đến|Impacted most on poorer families.
+lead to|prep|N|cause to happen|dẫn đến|Has led to parents being unable to afford it.
+add up to|3p|N|result in combined total|cộng dồn thành|It all adds up to more misery in our schools.` },
+
+  { u: 18, s: 4, title: "Memory", pages: "tr. 40–41", data: `
+come flooding back|v|N|suddenly remember vividly|ùa về trong ký ức|Memories come flooding back.
+stir up|v|N|evoke sad/strong past memories|khơi gợi lại|Stirs up sad memories.
+eat away at|3p|N|make unhappy by constant dwelling|gặm nhấm tâm trí|Can't let bad memories eat away at us.
+put behind sb|v|N|stop thinking about past trouble|gác lại quá khứ|Put bad experiences behind us.
+store up|v|N|accumulate memories|tích trữ, lưu giữ|We store up so many memories over the years.
+come back to|3p|N|return to memory|bỗng nhớ lại|It came back to me how we fed the animals.
+summon up|v|N|evoke memory/picture|gợi lên|It summons up lots of happy memories.
+block out|v|N|suppress unpleasant memory|xóa/chặn khỏi trí nhớ|We tend to block out sad memories.
+flashback|n|N|sudden vivid unpleasant memory|ký ức bất chợt ùa về|Get a flashback to an unpleasant experience.
+stick with|prep|N|remain remembered|đọng lại mãi|The happy ones can stick with you forever.
+conjure up|v|N|bring vivid image to mind|làm hiện lên hình ảnh|Conjures up a series of crazy events.
+call up|v|N|recall detailed memory|gợi nhớ chi tiết|One picture can call up an event in detail.
+flash back|v|N|suddenly recall vividly|bỗng tua lại trong đầu|My thoughts always flash back immediately.` },
+
+  { u: 19, s: 4, title: "Making progress", pages: "tr. 42–43", data: `
+spring up|v|N|suddenly appear/start|mọc lên bất ngờ|New political movements sprang up.
+sprout up|v|N|suddenly appear (buildings/cafés)|mọc lên như nấm|Pavement cafés have suddenly sprouted up.
+open up|v|N|create/become opportunities|mở ra cơ hội|Open up all sorts of job opportunities.
+break up|v|N|end a meeting/party|giải tán, kết thúc|I'm sorry to break up the party.
+finish with|prep|N|no longer need|dùng xong|When you've finished with the magazine.
+bottom out|v|N|reach lowest point and stabilize|chạm đáy|The share price has now bottomed out.
+peter out|v|N|gradually fade and stop|lịm dần rồi tắt hẳn|The protests soon petered out.
+wind up|v|N|end/close a business or meeting|đóng cửa, kết thúc|Intends to wind up his business soon.
+dry up|v|N|stop being available|cạn kiệt nguồn cung|Cheap supply of materials dried up.
+fall apart|v|N|stop working well, collapse|sụp đổ, tan rã|Things've been falling apart.
+run out|v|N|be completely used up|hết sạch|Because the money's run out.
+press on|v|N|continue determinately|vững bước tiếp tục|We're pressing on despite problems.
+magic away|v|N|make vanish effortlessly|biến mất như phép màu|New HR person has magicked them away.
+get up to|3p|N|reach a stage/point|đạt tới giai đoạn/trang|Got up to the third stage of our plan.
+hang on to|3p|N|keep hold of|giữ chặt lấy|Hope we can hang on to her.
+whittle away (at)|v|N|gradually reduce|xói mòn, cắt giảm dần|Whittling away at middle managers' authority.` },
+
+  { u: 20, s: 4, title: "Conflict and violence", pages: "tr. 44–45", data: `
+smash up|v|N|violently destroy|đập phá nát|Vandals had smashed up the machine.
+push over|v|N|knock sb to ground|đẩy ngã|A man pushed me over.
+come at|prep|N|rush to attack|lao vào tấn công|He came at me from behind.
+fight off|v|N|defend successfully against attack|đẩy lùi, chống trả|I managed to fight him off.
+fly at|prep|N|verbally/physically attack suddenly|xông vào mắng/tấn công|He just flew at me.
+round on|prep|N|suddenly turn and angrily attack/scold|quay sang quát/tấn công|He rounded on the others.
+flare up|v|N|suddenly become furious/violent|bùng phát cơn giận|Never seen him flare up like that.
+fly into|prep|N|suddenly enter strong emotion (rage/panic)|nổi trận lôi đình/hoảng loạn|He just flew into a rage.
+bust-up|n|I|angry argument/fight|trận cãi vã nảy lửa|It's the biggest bust-up we've ever had.
+push around|v|N|bully, order rudely|bắt nạt, áp bức|Not going to let him push us around.
+set on|v|N|order person/animal to attack|thả chó/sai người tấn công|He set his dog on him.
+knock out|v|N|render unconscious|đánh bất tỉnh|Almost knocked him out.
+break up|v|N|stop a fight|can ngăn, giải tán vụ ẩu đả|Police had to come and break it up.
+bump off|v|I|murder|thủ tiêu, giết|Bumping everyone off.
+wipe out|v|N|completely destroy/eradicate|xóa sổ hoàn toàn|Promised to wipe out poverty.
+drag into|v|N|involve unwillingly in scandal/row|lôi vào rắc rối|Drag the PM into the scandal.
+strike back|v|N|retaliate|phản đòn, đáp trả|Striking back at his critics.` },
+
+  { u: 21, s: 4, title: "Sound", pages: "tr. 46–47", data: `
+blast out|v|N|play extremely loud noise/music|mở nhạc inh ỏi|Sound system blasting out.
+belt out|v|I|sing/play instrument loudly|hát/chơi nhạc hết cỡ|Belting out jazz most evenings.
+grate on|prep|N|annoy (sound/behaviour)|chói tai, gây khó chịu|That noise doesn't grate on me.
+bang down|v|N|slam forcefully|đập mạnh đồ xuống|She bangs things down.
+boom out|v|N|resound very loudly (deep voice)|vang rền|Her voice booms out.
+drown out|v|N|be so loud another sound isn't heard|lấn át tiếng khác|Arguments even drown out my music.
+keep down|v|N|prevent noise from getting loud|giữ trật tự, nói khẽ|Keep the noise down a bit.
+peal out|v|N|ring loudly (bells)|ngân vang (chuông)|Bells pealing out on Sunday morning.
+shut out|v|N|block sound/sight completely|chặn đứng âm thanh|Earplugs help you shut anything out.
+go up|v|N|shout together (cheer/groan)|vang lên (tiếng reo hò)|A cheer goes up whenever the home team shoots.
+die down|v|N|gradually become quieter then stop|lắng dần, tắt lịm|The sound quickly dies down.
+listen out for|3p|N|listen attentively expecting a sound|lắng tai nghe ngóng|Listening out for the cheers.
+burst out|v|N|suddenly start (laughing/crying)|bật (cười/khóc)|She burst out laughing.
+trail off|v|N|gradually get quieter and stop (voice)|giọng nhỏ dần rồi tắt hẳn|Her voice trailed off.` },
+
+  { u: 22, s: 5, title: "Supporting and opposing people or views", pages: "tr. 48–49", data: `
+come out against|3p|N|publicly oppose (opp: in favour of)|công khai phản đối|Come out against stronger laws.
+stick by|prep|N|remain loyal to promise/person|giữ vững lập trường/trung thành|I stick by what I've always said.
+side with|prep|N|support one side (opp: side against)|đứng về phía|Those who side with the terrorists.
+cave in|v|N|yield under pressure after resisting|nhượng bộ, khuất phục|You seem to have caved in.
+defer to|prep|F|accept expert/superior opinion|tôn trọng làm theo ý kiến|Always defer to expert opinion.
+go with|prep|N|choose/accept plan or advice|chọn theo, đồng ý với|Decided to go with that advice.
+lean towards|prep|N|increasingly favour idea/party|nghiêng về phía|Leaning towards conservative policies.
+cross over to|3p|N|switch allegiance to opposing side|chuyển sang phe đối lập|Cross over to the Conservative Party.
+stand for|prep|N|represent/support values|đại diện cho giá trị|The values I stand for are liberal.
+egg on|v|N|encourage to do risky/bad act|xúi giục, cổ súy|Egged on by his friends to steal cars.
+cheer on|v|N|encourage with shouts|reo hò cổ vũ|Cheered on by her supporters.
+swear by|prep|N|trust completely as effective|tin tưởng tuyệt đối|She swears by a glass of hot milk.
+not hear of|prep|N|refuse completely to allow|kiên quyết không cho phép|Would not hear of letting children attend.
+buoy up|v|N|support and lift confidence/success|tiếp sức, nâng đỡ|Campaign was buoyed up by a donation.
+stick up for|3p|I|defend rights/person|bảo vệ, bênh vực|Stuck up for the rights of the poor.` },
+
+  { u: 23, s: 5, title: "Agreeing [Mới ở 2nd Ed.]", pages: "tr. 50–51", data: `
+nail down|v|N|finalise exact details|chốt chắc chi tiết|Nailing down the plan for next month's launch party.
+go through|v|N|be officially approved|được thông qua|Did our budget request go through?
+arrive at|prep|N|reach (unanimous decision)|đi đến quyết định|Arrived at a unanimous decision.
+hammer out|v|N|reach agreement after long discussion|đạt thỏa thuận sau đàm phán|Hammered out a deal with a venue.
+rule out|v|N|reject as impossible|loại trừ|Don't rule it out until you see it.
+settle on|prep|N|agree/choose finally|chốt chọn|We don't have to settle on the venue right now.
+come to|prep|N|reach (agreement)|đi tới thỏa thuận|Come to an agreement by Friday.
+count in|v|N|include sb in plan (opp: count out)|tính ai vào|Magda, can I count you in?
+go along with|3p|N|agree with idea/plan|hùa theo, đồng tình với|Do we all want to go along with that?
+win round / over|v|N|persuade reluctant people|thuyết phục về phía mình|We gradually won the others round.
+talk round|v|N|persuade (opp: talk out of)|thuyết phục đồng ý|Managed to talk him round in the end.
+give in|v|N|agree after refusing|nhượng bộ đồng ý|She gave in eventually!
+come round to|3p|N|gradually change opinion to agree|dần đổi ý đồng tình|I've come round to it now.
+back down|v|N|admit wrong and withdraw proposal|rút lui, lùi bước|The Board have finally backed down.
+bow to / bend to|prep|N|yield to pressure|khuất phục trước áp lực|Bow to pressure from the unions.
+settle for|prep|N|accept less than first choice|chấp nhận tạm, đành chọn|Had to settle for the regional office.
+smooth over|v|N|make disagreement less serious|xoa dịu, làm êm đẹp|Fortunately, they smoothed things over.` },
+
+  { u: 24, s: 5, title: "Understanding and having ideas", pages: "tr. 52–53", data: `
+pick up|v|N|learn quickly|tiếp thu nhanh|Some pick up every new topic quickly.
+catch on|v|I|understand|hiểu ra, nắm được|Take rather longer to catch on.
+grapple with|prep|N|try hard to understand/solve|vật lộn để hiểu|Grapple with the topic for a long time.
+go in|v|N|be understood/retained|vào đầu, thấm kiến thức|Find it goes in better.
+break down|v|N|divide into smaller parts|chia nhỏ ra|Break a topic down into bite-sized chunks.
+piece together|v|N|assemble parts to understand whole|chắp nối hiểu ra|Gradually piece it all together.
+keep up|v|N|stay at same pace of learning|theo kịp|Harder to keep up with what I tell them.
+cotton on|v|I|begin to understand|ngộ ra, hiểu ra|Everyone usually cottons on in the end.
+occur to|prep|N|come into mind suddenly|chợt nảy ra trong đầu|It suddenly occurred to me.
+hit on|prep|N|discover clever idea/solution|tìm ra ý tưởng hay|Hit on the idea of Paris.
+rough out|v|N|sketch outline without detail|phác thảo sơ bộ|Always roughs out several plots.
+reflect on|prep|F|think deeply about|suy ngẫm kỹ về|Take some time to reflect on what happened.
+think up|v|N|invent idea/plan|nghĩ ra (sáng kiến)|Think up an idea for my presentation.
+play with|prep|N|consider lightly without doing|cân nhắc chơi ý tưởng|Played with the idea of compulsory lessons.
+leap out at|3p|N|be immediately obvious|hiện ra rành rành|The answer leapt out at me.
+talk through|v|N|discuss thoroughly to understand|bàn bạc kỹ lưỡng|Talk it through with my supervisor.
+come at|prep|N|approach from an angle|tiếp cận vấn đề|Comes at problems from a different angle.
+thrash out|v|N|discuss deeply to find solution|mổ xẻ thảo luận ra giải pháp|Thrashing an issue out with her.
+bounce off|v|I|test idea on sb for feedback|chia sẻ thử ý tưởng|Bounce our ideas off each other.
+bat around|v|I|casually discuss options|bàn luận qua lại|Batting our ideas around.` },
+
+  { u: 25, s: 5, title: "Arranging things", pages: "tr. 54–55", data: `
+prop up|v|N|support physically underneath|chống đỡ, kê lên|Prop up the video camera.
+double up as|3p|N|serve second function|kiêm luôn chức năng|Double up as a camera support.
+gather up|v|N|collect scattered things|gom lại|Gather up all those brochures.
+stack up|v|N|arrange in neat pile|xếp chồng ngay ngắn|Stack them up in one pile.
+see about|prep|N|arrange/deal with obtaining sth|lo liệu, thu xếp|See about an extra table.
+space out|v|N|place at wider intervals|xếp giãn cách ra|Space out the tables a bit.
+line up|v|N|arrange in straight row|xếp thẳng hàng|Line them up a bit better.
+separate off|v|N|isolate part from whole|tách khu vực riêng|Separate off all student displays.
+round up|v|N|gather group of people/animals|tập hợp lại|Round up some more helpers.
+separate out|v|N|sort into categories|phân loại riêng ra|Separate out the first-year students' work.
+know from|v|N|distinguish one from another|phân biệt được|Know the first-year stuff from the rest.
+pile up|v|N|collect in heap|chất đống|Pile up all your rubbish.
+sift through|prep|N|examine pile carefully|lục lọc, rà soát kỹ|Sift through everything before throwing away.
+hoard away|v|N|store supply safely for future|tích trữ cất kỹ|Hoarded away dozens of bottles.
+fix up|v|I|arrange meeting/event|thu xếp lịch hẹn|Fix up a meeting with our local MP.
+do up|v|N|tie/fasten/wrap|buộc, thắt, gói lại|Did it up with a red bow.
+gear towards|v|N|tailor for specific audience|hướng tới đối tượng|Geared his speech towards parents.
+rank among|prep|N|be rated in top group|đứng trong hàng ngũ|Ranks among the best.` },
+
+  { u: 26, s: 5, title: "Talking about size and number", pages: "tr. 56–57", data: `
+build up|v|N|increase strength/amount gradually|xây dựng, tích lũy|Build up her stamina.
+bump up|v|I|increase sharply (price/amount)|tăng vọt (giá)|Hotels always bump their prices up.
+round up|v|N|increase to nearest whole number|làm tròn lên|We rounded it up and gave £30.
+round down|v|N|decrease to nearest whole number|làm tròn xuống|The price was rounded down.
+push up|v|N|drive up value/number|đẩy giá/số lượng tăng|Pushed up the value of her work.
+put on|v|N|gain weight|tăng cân|Put on six kilos.
+amount to|prep|N|reach total sum|lên tới tổng cộng|Amounted to £34,000.
+add up|v|I|accumulate into large cost|cộng dồn lại rất tốn|Clothes, shoes, food — it all adds up!
+tail off|v|N|gradually decrease|giảm dần|Sales tail off as winter approaches.
+fall off|v|N|decline in quality/quantity|sụt giảm|Quality of food has really fallen off.
+thin out|v|N|become less dense/fewer|thưa dần|Wait till the crowds thin out.
+knock down|v|I|lower price|hạ giá|Knock the price down a bit.
+slim down|v|N|downsize business/reduce weight|tinh gọn bộ máy|Slim the business down.
+level off / out|v|N|stabilise/become similar|đi ngang, san bằng|Differences seem to be levelling off.
+average out at|3p|N|have mean figure of|trung bình ở mức|Results average out at 66%.
+flatten out|v|N|stop rising/falling, stay flat|chững lại, đi ngang|This rate has now flattened out.
+balance out|v|N|equalise two sides|cân bằng lại|Helping to balance things out.` },
+
+  { u: 27, s: 5, title: "Talking about success and failure", pages: "tr. 58–59", data: `
+capitalise on|prep|N|take advantage of situation|tận dụng triệt để|Capitalise on the publicity.
+come out|v|N|emerge from situation|vượt qua với kết quả|Come out stronger than ever.
+succeed in|prep|N|achieve desired goal|thành công trong việc|Succeeded in reversing the trend.
+win back|v|N|regain lost customers/trophy|giành lại|Win back customers.
+lose out to|3p|N|be beaten/less successful than|thua thiệt trước|Losing out to international players.
+pride oneself on|prep|N|be proud of skill/quality|tự hào về|Pride ourselves on better quality.
+win through|v|N|succeed after hard struggle|vượt khó giành chiến thắng|Finally won through.
+fall through|v|N|fail to happen (deal/plan)|đổ bể, bất thành|That bid fell through.
+get through|v|N|pass exam|thi đậu|Get through the end-of-term exam.
+sail through|prep|N|pass effortlessly|vượt qua nhẹ nhàng|Sail through exams.
+pack in|v|I|fit many activities in little time|nhồi nhét nhiều hoạt động|Pack in a huge amount in spare time.
+carry off|v|N|succeed in difficult performance|thực hiện thành công ấn tượng|Carry that off quite well.
+get by|v|I|just barely manage|vừa đủ xoay xở qua môn|I got by using the Internet.
+win out|v|I|prevail over competing urges|chiến thắng, lấn át|My curiosity won out.
+doom to|v|N|make certain to fail|đẩy tới thất bại chắc chắn|Doomed the plan to failure.
+pull through|v|N|survive/overcome hard period|vượt qua giai đoạn khó|Pulled me through a difficult time.
+rise above|prep|N|not let criticism upset you|vượt lên trên (chỉ trích)|Rise above negative criticism.
+fall behind|v|N|lag in score/progress|bị bỏ lại sau|Fallen behind Liverpool by three points.` },
+
+  { u: 28, s: 5, title: "Discussing problems", pages: "tr. 60–61", data: `
+hang over|prep|N|worry/threaten constantly|ám ảnh, treo lơ lửng trên đầu|Redundancies hanging over me.
+botch up|v|I|ruin by doing badly|làm hỏng bét|Senior management botched up.
+break down|v|N|fail/collapse (relationship/talks)|đổ vỡ|Relationship has broken down.
+spill over into|3p|N|spread negatively to another area|tràn sang ảnh hưởng|Spill over into their private lives.
+get caught up in|3p|N|become trapped/involved in event|bị cuốn vào, mắc kẹt|Got caught up in the revolution.
+run into|prep|N|encounter difficulties|gặp phải (khó khăn)|Ran into difficulties.
+land in|prep|N|end up in trouble/prison|rơi vào rắc rối/tù tội|Landed in prison for a few days.
+bear up|v|N|endure hardship bravely|vững vàng chịu đựng|How are you bearing up?
+riddled with|adj|N|full of sth bad|đầy rẫy|Riddled with cancer.
+resign oneself to|prep|N|reluctantly accept inevitable bad|đành cam chịu chấp nhận|Resign ourselves to encountering problems.
+safeguard against|prep|N|protect from harm|phòng ngừa, bảo vệ khỏi|Safeguard against unpleasant events.
+walk away from|3p|N|abandon difficult situation|bỏ mặc, quay lưng|Walk away from every difficult situation.
+live with|prep|N|accept and endure ongoing problem|sống chung với|Living with bad situations.
+iron out|v|N|resolve minor/practical difficulties|dàn xếp, giải quyết êm|Ironing out difficulties.
+fall back on|3p|N|rely on backup option|nhờ cậy phương án dự phòng|Fall back on our parents for advice.
+clear up|v|N|explain away misunderstanding|làm sáng tỏ, giải tỏa|Clear up a misunderstanding.
+resort to|prep|N|do sth bad as last option|buộc phải dùng đến biện pháp xấu|Not to resort to wrong behaviour.
+grasp at|prep|N|eagerly seize easy/desperate chance|chộp lấy (cơ hội mong manh)|Grasp at the first easy way out.` },
+
+  { u: 29, s: 5, title: "Deciding and influencing", pages: "tr. 62–63", data: `
+decide on|prep|N|choose finally|chốt lựa chọn|Decide on that interesting offer.
+mull over|v|N|think carefully for a long time|ngẫm nghĩ kỹ|I've mulled it over.
+tie down|v|N|restrict freedom with commitment|ràng buộc|Not to tie myself down.
+toy with|prep|N|consider lightly|cân nhắc sơ qua|Toying with the idea of doing sth different.
+size up|v|N|assess situation/person carefully|đánh giá, lượng sức|Size up the situation.
+push through|v|N|force official approval|đẩy thông qua|Changes pushed through at work.
+single out|v|N|pick one from group for praise/blame|chọn riêng (khen/phê bình)|Singled out for praise.
+play off against|v|N|set two rivals against each other|kích động đấu đá nhau|Play you off against each other.
+do out of|v|I|unfairly deprive sb of sth|chơi xấu tước mất|Doing you out of the promotion.
+reason with|prep|N|use logic to persuade|lý lẽ thuyết phục|Difficult to reason with her.
+play on|prep|N|exploit weakness/emotions|lợi dụng điểm yếu|Play on your good nature.
+work out|v|N|plan/resolve thoroughly|giải quyết ổn thỏa|Try and work things out with her.
+tend towards|prep|N|incline toward choice|có xu hướng chọn|Tending towards the Moscow trip.
+come round to|3p|N|shift to agree with sb|dần đổi ý theo|Come round to my way of thinking.
+arrive at|prep|N|reach decision|đưa ra quyết định|Arrived at a decision at last.
+toss for|prep|N|flip coin to decide|tung đồng xu quyết định|Let's toss for it.
+drum up|v|N|actively build support/business|kêu gọi, vận động|Drum up more support.` },
+
+  { u: 30, s: 5, title: "Exclamations and warnings", pages: "tr. 64–65", data: `
+Take it away!|excl|I|Start playing/singing! (music)|Bắt đầu biểu diễn đi!|OK, take it away! One, two, three!
+Eat up! / Drink up!|excl|I|Finish eating/drinking quickly|Ăn/uống nhanh cho hết đi!|Drink up, everyone! Your glasses are half-full.
+Go ahead!|excl|I|Permission to proceed|Cứ tự nhiên làm đi!|Sure, go ahead!
+Keep it up!|excl|I|Continue good work|Phát huy tiếp nhé!|Great running — keep it up!
+Go on then! / Go for it!|excl|I|Encouragement to try|Làm tới đi! Cố lên!|Go for it!
+Roll on (Friday)!|excl|I|Cannot wait for a time/event|Mong tới (thứ Sáu) quá!|Roll on the end of term!
+Dream on!|excl|I|Your hope is impossible|Mơ đi cưng!|Become a rock star? Dream on!
+Grow up!|excl|I|Stop acting childishly (*can insult)|Lớn rồi đừng trẻ con nữa!|Grow up and speak to me!
+Hang on! / Hang about!|excl|I|Wait a moment|Khoan đã! Chờ chút!|Hang on! I've just found her number.
+Go on!|excl|I|Disbelief (falling tone)|Xạo quá! Không tin đâu!|Invited to Hollywood? Go on!
+Come on! / Come off it!|excl|I|Disbelief/disagreement|Thôi đi! Làm gì có chuyện đó!|Come off it, you're not better at chess!
+Wake up!|excl|I|Pay attention, stop daydreaming|Tỉnh táo lên! Tập trung đi!|Wake up! Listen carefully.
+Shut up!|excl|I|Stop talking (*can insult)|Im lặng đi!|Shut up, I'm trying to concentrate!` },
+
+  { u: 31, s: 6, title: "Work", pages: "tr. 66–67", data: `
+farm out|v|N|delegate/outsource tasks|giao khoán, thuê ngoài|Farm out tasks I used to do.
+ease off|v|N|work less intensely|giảm nhịp làm việc|Slowly easing off before retirement.
+step aside|v|N|resign/retire to let sb replace you|nhường ghế, rút lui|Step aside next year.
+call out|v|N|order workers to strike|kêu gọi đình công|Call people out on strike.
+see through|v|N|persist until task finishes|theo tới cùng|See it through to the end.
+get bogged down|v|I|get stuck in trivial details|sa lầy vào chi tiết|Get bogged down in negotiations.
+slog away|v|I|work hard monotonously for long|cày cuốc vất vả|I just slog away day after day.
+pass over|v|N|skip sb for promotion|bỏ qua không cất nhắc|Get passed over for promotion.
+pack in|v|I|quit job|bỏ việc|Packing this job in.
+hand in|v|N|submit resignation notice|nộp đơn xin nghỉ|Hand in my notice.
+fling oneself into|prep|N|work with huge enthusiasm|lao mình vào nhiệt huyết|Fling yourself into your work.
+beaver away|v|I|work steadily/diligently (writing)|chăm chỉ cần mẫn|Beaver away to get things done.
+get off|v|N|leave work at end of day|tan làm|Allowed to get off early.
+go into|prep|N|enter a profession/field|dấn thân vào ngành|Decided to go into research.
+cut out for|adj|N|naturally suited for job|sinh ra để làm, hợp nghề|Not cut out for teaching.
+knuckle down|v|N|start working seriously|chăm chỉ thực sự|Got to knuckle down and build my career.
+plug away|v|I|keep working persistently|kiên trì bền bỉ làm|You just plug away.
+cobble together|v|N|make hastily/roughly|chắp vá tạm bợ|Cobble something together.
+coast along|v|N|do bare minimum effortlessly|làm qua loa cầm chừng|Most people just coast along.` },
+
+  { u: 32, s: 6, title: "Study", pages: "tr. 68 (lý thuyết)", data: `
+put through|v|N|pay for sb's university education|tài trợ tiền học đại học|Offered to put them through university.
+sail through|prep|N|pass exams easily|đậu dễ dàng|Sam sailed through his exams.
+get into / get in|v|N|gain admission to university|trúng tuyển vào trường|Easily got into a good university.
+get through|v|N|pass necessary exams|vượt qua kỳ thi|Get through all the necessary exams.
+major in|prep|N|study as main subject (US/Aus)|học chuyên ngành|Wanted to major in law.
+count towards|prep|N|contribute credit to degree|được tính vào tín chỉ|Count towards his degree.
+leave behind|v|N|progress much faster than peers|bỏ xa bạn học|Left most other students behind.
+cream off|v|N|select the very best students|tuyển lọc tinh hoa|Creams off the best students.
+move up|v|N|promote to higher class|được chuyển lên lớp cao|Moved them up to the next class.
+count against|prep|N|disadvantage/harm marks|gây bất lợi, trừ điểm|This counted against him.
+mark down|v|N|give lower score for errors|chấm tụt điểm|Marked down for careless mistakes.
+fall behind|v|N|lag behind classmates|tụt lại sau lớp|Fallen behind the rest of his year.
+scrape through|prep|I|barely pass exam|vượt qua sát nút|Lucky if he even scrapes through.
+pore over|prep|N|study map/book carefully|chăm chú nghiền ngẫm|Poring over a map.
+skim through|prep|N|read quickly for gist|đọc lướt qua|Skimming through some books.
+bury oneself in|prep|N|focus completely on book/journal|đắm chìm vào|Buried herself in a journal.
+tick off / check off|v|N|mark items on list as verified|đánh dấu hoàn tất|Ticking off names on a list.
+cross off|v|N|draw line through item on list|gạch tên khỏi danh sách|He's crossed off one of them.` }
+];
+
+/* =====================================================================
+   2. EXERCISES BANK (40+ real-world items from Units 1–32)
+   ===================================================================== */
+const EXERCISES = [
+  { id: "e1", u: 1, type: "typing", prompt: "Can't get you ___ my head.", answer: "out of", exp: "get sb/sth out of your head = ngừng nghĩ về ai/điều gì." },
+  { id: "e2", u: 1, type: "mcq", prompt: "We can work it ___.", options: ["out", "off", "in", "by"], answer: "out", exp: "work sth out = giải quyết ổn thỏa." },
+  { id: "e3", u: 1, type: "typing", prompt: "Send ___ the clowns.", answer: "in", exp: "send in = gọi vào trong." },
+  { id: "e4", u: 1, type: "typing", prompt: "Last year's ___ included outstanding students.", answer: "intake", exp: "intake (phrasal noun từ take in) = lứa tuyển sinh đầu vào." },
+  { id: "e5", u: 2, type: "mcq", prompt: "I will not ___ such bad behaviour.", options: ["put up with", "look down on", "contend with", "face up to"], answer: "put up with", exp: "put up with = chịu đựng." },
+  { id: "e6", u: 2, type: "mcq", prompt: "Jason has no right to ___ me.", options: ["look down on", "face up to", "mark down", "associate with"], answer: "look down on", exp: "look down on = coi thường ai." },
+  { id: "e7", u: 3, type: "typing", prompt: "The ___ of winter meant less food for the birds.", answer: "onset", exp: "onset = sự khởi phát của điều gì đó xấu/khó chịu." },
+  { id: "e8", u: 3, type: "mcq", prompt: "A 45-piece orchestra really was ___.", options: ["overkill", "standby", "letdown", "walkout"], answer: "overkill", exp: "overkill = làm quá mức cần thiết." },
+  { id: "e9", u: 3, type: "typing", prompt: "Police officer radioed for ___.", answer: "back-up", exp: "back-up = lực lượng hỗ trợ, dự phòng." },
+  { id: "e10", u: 4, type: "mcq", prompt: "Opposite of 'new carpet':", options: ["worn-out", "ongoing", "go-ahead", "built-in"], answer: "worn-out", exp: "worn-out = cũ sờn, hư hại do sử dụng nhiều." },
+  { id: "e11", u: 4, type: "mcq", prompt: "Opposite of 'introverted':", options: ["outgoing", "downcast", "outspoken", "outdated"], answer: "outgoing", exp: "outgoing = hòa đồng, hướng ngoại." },
+  { id: "e12", u: 4, type: "typing", prompt: "Opposite of 'attractive' (idea/job): ___", answer: "off-putting", exp: "off-putting = gây khó chịu, kém hấp dẫn." },
+  { id: "e13", u: 5, type: "typing", prompt: "The old dog was ___ disease.", answer: "riddled with", exp: "be riddled with = đầy rẫy (vấn đề, bệnh tật)." },
+  { id: "e14", u: 5, type: "mcq", prompt: "Helena ___ her driving test.", options: ["sailed through", "pored over", "hankered after", "dashed off"], answer: "sailed through", exp: "sail through = vượt qua kỳ thi dễ dàng." },
+  { id: "e15", u: 5, type: "typing", prompt: "I've completely ___ tea and coffee.", answer: "gone off", exp: "go off = hết thích, chán." },
+  { id: "e16", u: 6, type: "mcq", prompt: "Formal equivalent of 'dealing with (a request)':", options: ["attend to", "accede to", "ascribe to", "preside over"], answer: "attend to", exp: "attend to = xử lý, giải quyết (formal)." },
+  { id: "e17", u: 6, type: "mcq", prompt: "Formal equivalent of 'be connected to':", options: ["bear on", "call on", "want for", "predispose to"], answer: "bear on", exp: "bear on = có liên quan tới (formal)." },
+  { id: "e18", u: 7, type: "typing", prompt: "Transport costs have ___ this year.", answer: "shot up", exp: "shoot up = tăng vọt." },
+  { id: "e19", u: 7, type: "mcq", prompt: "It all ___ whether you take control.", options: ["boils down to", "sweeps aside", "hits out at", "spurs on"], answer: "boils down to", exp: "boil down to = rút cục lại là, quy về." },
+  { id: "e20", u: 8, type: "typing", prompt: "I appear to be going round in ___.", answer: "circles", exp: "go round in circles = loay hoay giậm chân tại chỗ." },
+  { id: "e21", u: 8, type: "typing", prompt: "Need an evening out to let off ___.", answer: "steam", exp: "let off steam = xả hơi, giải tỏa bức xúc." },
+  { id: "e22", u: 8, type: "mcq", prompt: "Pull out all the ___ to win this contract.", options: ["stops", "roots", "rings", "heels"], answer: "stops", exp: "pull out all the stops = dốc hết sức lực." },
+  { id: "e23", u: 9, type: "typing", prompt: "Rumours have been ___ around the staffroom.", answer: "flying", exp: "fly around = lan truyền râm ran." },
+  { id: "e24", u: 9, type: "mcq", prompt: "Politicians often ___ around the truth.", options: ["skirt", "potter", "clown", "bang"], answer: "skirt", exp: "skirt around = lảng tránh, nói vòng vo." },
+  { id: "e25", u: 10, type: "typing", prompt: "He was forced to the ground = ___ down.", answer: "pinned", exp: "pin down = đè giữ chặt xuống đất." },
+  { id: "e26", u: 10, type: "mcq", prompt: "The legend has ___ down to us.", options: ["come", "gone", "put", "gun"], answer: "come", exp: "come down to = được lưu truyền lại qua các thế hệ." },
+  { id: "e27", u: 11, type: "typing", prompt: "Rain ___ in so they went indoors.", answer: "set", exp: "set in = bắt đầu kéo đến (thời tiết xấu/suy thoái)." },
+  { id: "e28", u: 11, type: "mcq", prompt: "Everyone ___ in to help finish the project.", options: ["pitched", "cut", "boxed", "ushered"], answer: "pitched", exp: "pitch in = chung tay phụ giúp." },
+  { id: "e29", u: 12, type: "typing", prompt: "Police decided to ___ off the crime scene.", answer: "cordon", exp: "cordon off = phong tỏa khu vực." },
+  { id: "e30", u: 12, type: "mcq", prompt: "I love to ___ off completely at weekends.", options: ["switch", "shove", "shrug", "split"], answer: "switch", exp: "switch off = tắt não nghỉ ngơi, thư giãn." },
+  { id: "e31", u: 13, type: "typing", prompt: "Everything ___ on the referendum result.", answer: "hinges", exp: "hinge on = phụ thuộc hoàn toàn vào." },
+  { id: "e32", u: 14, type: "typing", prompt: "I don't have money so ___ me out.", answer: "count", exp: "count sb out = đừng tính ai vào." },
+  { id: "e33", u: 15, type: "mcq", prompt: "His theory doesn't ___ up under scrutiny.", options: ["stand", "pep", "jazz", "shore"], answer: "stand", exp: "stand up = đứng vững, có cơ sở." },
+  { id: "e34", u: 16, type: "typing", prompt: "Don't ___ away so much time.", answer: "fritter", exp: "fritter away = phung phí thời gian/tiền bạc." },
+  { id: "e35", u: 17, type: "mcq", prompt: "The problem ___ from longer-term neglect.", options: ["stems", "adds", "points", "accounts"], answer: "stems", exp: "stem from = bắt nguồn từ." },
+  { id: "e36", u: 18, type: "typing", prompt: "Try to ___ up a peaceful picture.", answer: "conjure", exp: "conjure up = làm hiện lên hình ảnh sống động trong tâm trí." },
+  { id: "e37", u: 19, type: "typing", prompt: "The protests soon ___ out.", answer: "petered", exp: "peter out = lịm dần rồi tắt hẳn." },
+  { id: "e38", u: 20, type: "mcq", prompt: "He suddenly ___ into a rage.", options: ["flew", "flared", "came", "rounded"], answer: "flew", exp: "fly into a rage = nổi trận lôi đình." },
+  { id: "e39", u: 21, type: "typing", prompt: "Her voice ___ off.", answer: "trailed", exp: "trail off = giọng nhỏ dần rồi tắt hẳn." },
+  { id: "e40", u: 22, type: "mcq", prompt: "She ___ by a spoonful of honey for a cough.", options: ["swears", "caves", "defers", "eggs"], answer: "swears", exp: "swear by = tin tưởng tuyệt đối vào hiệu quả của thứ gì." },
+  { id: "e41", u: 23, type: "typing", prompt: "We need to ___ down the details.", answer: "nail", exp: "nail down = chốt chắc chi tiết." },
+  { id: "e42", u: 24, type: "typing", prompt: "It suddenly ___ to me.", answer: "occurred", exp: "occur to = chợt nảy ra trong đầu." },
+  { id: "e43", u: 25, type: "mcq", prompt: "___ through old papers before throwing them away.", options: ["Sift", "Space", "Stack", "Prop"], answer: "Sift", exp: "sift through = lục lọc, rà soát kỹ." },
+  { id: "e44", u: 26, type: "typing", prompt: "Sales ___ off in winter.", answer: "tailed", exp: "tail off = giảm dần." },
+  { id: "e45", u: 27, type: "mcq", prompt: "That business deal ___ through.", options: ["fell", "won", "got", "pulled"], answer: "fell", exp: "fall through = đổ bể, bất thành." },
+  { id: "e46", u: 28, type: "typing", prompt: "Let's ___ up this misunderstanding.", answer: "clear", exp: "clear up = làm sáng tỏ, giải tỏa hiểu lầm." },
+  { id: "e47", u: 29, type: "typing", prompt: "She was ___ out for praise.", answer: "singled", exp: "single out = chọn riêng (để khen/phê bình)." },
+  { id: "e48", u: 30, type: "mcq", prompt: "You think you'll become a rock star? ___ on!", options: ["Dream", "Roll", "Hang", "Grow"], answer: "Dream", exp: "Dream on! = Mơ đi cưng!" },
+  { id: "e49", u: 31, type: "typing", prompt: "I'm not ___ out for teaching.", answer: "cut", exp: "cut out for = sinh ra để làm, hợp với nghề." },
+  { id: "e50", u: 32, type: "typing", prompt: "He'll be lucky to ___ through the exam.", answer: "scrape", exp: "scrape through = vượt qua kỳ thi sát nút." }
+];
+
+/* =====================================================================
+   3. STATE & STORAGE (localStorage)
+   ===================================================================== */
+const STORAGE_KEY = "epviu_adv_2e_studio_v1";
+
+let state = {
+  theme: "dark",
+  srs: {},        // { cardId: { interval, ease, reps, due } }
+  starred: {},    // { cardId: true }
+  errors: [],     // [{ id, kind: 'card'|'exercise', label, prompt, answer, exp, ts }]
+  streak: { count: 0, lastDate: null },
+  customItems: [] // Module slot for Units 33-60 or Collins COBUILD merge
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch (e) { console.warn("Could not load state:", e); }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) { console.warn("Could not save state:", e); }
+}
+
+function touchStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.streak.lastDate === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  state.streak.count = (state.streak.lastDate === yesterday) ? state.streak.count + 1 : 1;
+  state.streak.lastDate = today;
+  saveState();
+}
+
+/* =====================================================================
+   4. DECOMPRESS DATA INTO FULL OBJECTS
+   ===================================================================== */
+let ALL_ITEMS = [];
+function buildItems() {
+  const items = [];
+  for (const unit of RAW_UNITS) {
+    const lines = unit.data.trim().split("\n");
+    lines.forEach((line, idx) => {
+      const parts = line.split("|");
+      if (parts.length < 6) return;
+      items.push({
+        id: `u${unit.u}_${idx}`,
+        unit: unit.u,
+        section: unit.s,
+        unitTitle: unit.title,
+        pages: unit.pages,
+        term: parts[0].trim(),
+        type: parts[1].trim(),
+        reg: parts[2].trim(),
+        en: parts[3].trim(),
+        vi: parts[4].trim(),
+        ex: parts[5].trim(),
+        source: "EPViU Advanced 2e"
+      });
+    });
+  }
+  if (Array.isArray(state.customItems)) {
+    state.customItems.forEach(it => items.push(it));
+  }
+  ALL_ITEMS = items;
+}
+
+/* =====================================================================
+   5. UTILITIES (Toast, TTS, Cloze builder, Escape HTML)
+   ===================================================================== */
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function esc(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    showToast("Trình duyệt không hỗ trợ TTS offline.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const voiceLang = document.getElementById("ttsVoice").value;
+  const rate = parseFloat(document.getElementById("ttsRate").value) || 1;
+  utter.lang = voiceLang;
+  utter.rate = rate;
+  const voices = window.speechSynthesis.getVoices();
+  const match = voices.find(v => v.lang && v.lang.startsWith(voiceLang));
+  if (match) utter.voice = match;
+  window.speechSynthesis.speak(utter);
+}
+
+function makeCloze(example, term) {
+  const cleanTerm = term.replace(/\s*\(.*?\)\s*/g, "").split("/")[0].trim();
+  const firstWord = cleanTerm.split(" ")[0];
+  const escaped = cleanTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(escaped, "i");
+  if (re.test(example)) return example.replace(re, "______");
+  if (firstWord.length > 2) {
+    const re2 = new RegExp("\\b" + firstWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\w*\\b", "i");
+    if (re2.test(example)) return example.replace(re2, "______");
+  }
+  return example + " (______ )";
+}
+
+function getDueCards() {
+  const now = Date.now();
+  return ALL_ITEMS.filter(it => {
+    const s = state.srs[it.id];
+    return !s || s.due <= now;
+  });
+}
+
+function getCardStatus(id) {
+  const s = state.srs[id];
+  if (!s) return "new";
+  return s.interval >= 6 ? "mastered" : "learning";
+}
+
+function addError(errObj) {
+  if (!state.errors.some(e => e.id === errObj.id)) {
+    state.errors.unshift(Object.assign({ ts: Date.now() }, errObj));
+    saveState();
+    updateBadges();
+  }
+}
+
+function removeError(id) {
+  state.errors = state.errors.filter(e => e.id !== id);
+  saveState();
+  updateBadges();
+}
+
+function updateBadges() {
+  document.getElementById("pillTotal").textContent = ALL_ITEMS.length;
+  document.getElementById("pillDue").textContent = getDueCards().length;
+  document.getElementById("pillErrors").textContent = state.errors.length;
+}
+
+/* =====================================================================
+   6. TABS & THEME
+   ===================================================================== */
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tabName));
+  if (tabName === "dashboard") renderDashboard();
+  if (tabName === "browser") renderBrowser();
+  if (tabName === "flashcards") { if (!fcQueue.length) loadFlashcardQueue(); else renderFlashcard(); }
+  if (tabName === "exercises") { if (!quizQueue.length) startQuiz(); else renderQuiz(); }
+  if (tabName === "errors") renderErrorBank();
+  if (tabName === "sync") renderSyncInfo();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+
+/* =====================================================================
+   7. DASHBOARD
+   ===================================================================== */
+function renderDashboard() {
+  const total = ALL_ITEMS.length;
+  const mastered = ALL_ITEMS.filter(it => getCardStatus(it.id) === "mastered").length;
+  const due = getDueCards().length;
+  const pct = total ? Math.round((mastered / total) * 100) : 0;
+
+  document.getElementById("dashStats").innerHTML = `
+    <div class="card stat-card">
+      <div class="stat-label">Tổng tiến độ thuộc</div>
+      <div class="stat-value">${pct}%</div>
+      <div class="progress-bar mt-1"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="stat-sub mt-1">${mastered} / ${total} mục từ vựng</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Thẻ đến hạn ôn (SM-2)</div>
+      <div class="stat-value" style="color:var(--accent);">${due}</div>
+      <div class="stat-sub">Nhấn "Bắt đầu ôn ngay" để học</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Chuỗi ngày học (Streak)</div>
+      <div class="stat-value" style="color:var(--warning);">${state.streak.count} 🔥</div>
+      <div class="stat-sub">${state.streak.lastDate ? "Gần nhất: " + state.streak.lastDate : "Chưa có phiên học hôm nay"}</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Ngân hàng lỗi / Đánh dấu ★</div>
+      <div class="stat-value" style="color:var(--danger);">${state.errors.length} <span style="font-size:1.1rem;color:var(--text-muted);">/ ${Object.keys(state.starred).length} ★</span></div>
+      <div class="stat-sub">Cần ôn lại để xóa lỗi</div>
+    </div>
+  `;
+
+  let secHtml = "";
+  for (const sec of RAW_SECTIONS) {
+    const sItems = ALL_ITEMS.filter(it => it.section === sec.id);
+    const sMast = sItems.filter(it => getCardStatus(it.id) === "mastered").length;
+    const sPct = sItems.length ? Math.round((sMast / sItems.length) * 100) : 0;
+    secHtml += `
+      <div>
+        <div class="flex-between" style="font-size:0.86rem;margin-bottom:0.3rem;">
+          <span style="font-weight:600;">${esc(sec.title)}</span>
+          <span class="muted">${sMast}/${sItems.length} (${sPct}%)</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${sPct}%"></div></div>
+      </div>
+    `;
+  }
+  document.getElementById("sectionProgressList").innerHTML = secHtml;
+}
+
+function startQuickReview() {
+  document.getElementById("fcUnitSelect").value = "due";
+  switchTab("flashcards");
+  loadFlashcardQueue();
+}
+
+/* =====================================================================
+   8. UNIT BROWSER & GLOBAL SEARCH
+   ===================================================================== */
+function populateDropdowns() {
+  const fSec = document.getElementById("filterSection");
+  const fUnit = document.getElementById("filterUnit");
+  const fcUnit = document.getElementById("fcUnitSelect");
+  const expAnki = document.getElementById("exportAnkiScope");
+  const expObs = document.getElementById("exportObsidianScope");
+
+  RAW_SECTIONS.forEach(s => {
+    fSec.add(new Option(s.title, String(s.id)));
+  });
+
+  expAnki.add(new Option("Toàn bộ (Units 1–32)", "all"));
+  expObs.add(new Option("Toàn bộ (Units 1–32)", "all"));
+
+  RAW_UNITS.forEach(u => {
+    const label = `Unit ${u.u}: ${u.title}`;
+    fUnit.add(new Option(label, String(u.u)));
+    fcUnit.add(new Option(label, "u" + u.u));
+    expAnki.add(new Option(label, "u" + u.u));
+    expObs.add(new Option(label, "u" + u.u));
+  });
+}
+
+function renderBrowser() {
+  const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+  const sec = document.getElementById("filterSection").value;
+  const unit = document.getElementById("filterUnit").value;
+  const reg = document.getElementById("filterReg").value;
+  const type = document.getElementById("filterType").value;
+  const status = document.getElementById("filterStatus").value;
+
+  const filtered = ALL_ITEMS.filter(it => {
+    if (sec !== "all" && String(it.section) !== sec) return false;
+    if (unit !== "all" && String(it.unit) !== unit) return false;
+    if (reg !== "all" && it.reg !== reg) return false;
+    if (type !== "all" && it.type !== type) return false;
+    if (status === "starred" && !state.starred[it.id]) return false;
+    if (["new", "learning", "mastered"].includes(status) && getCardStatus(it.id) !== status) return false;
+    if (q) {
+      const hay = `${it.term} ${it.en} ${it.vi} ${it.ex} unit ${it.unit}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("browserCount").textContent = `Hiển thị ${filtered.length} / ${ALL_ITEMS.length} mục`;
+
+  const container = document.getElementById("browserResults");
+  if (!filtered.length) {
+    container.innerHTML = `<div class="card muted" style="text-align:center;padding:2rem;">Không tìm thấy kết quả phù hợp.</div>`;
+    return;
+  }
+
+  const grouped = {};
+  for (const it of filtered) {
+    const key = it.unit;
+    if (!grouped[key]) grouped[key] = { title: `Unit ${it.unit}: ${it.unitTitle}`, pages: it.pages, items: [] };
+    grouped[key].items.push(it);
+  }
+
+  let html = "";
+  for (const k of Object.keys(grouped).sort((a, b) => Number(a) - Number(b))) {
+    const g = grouped[k];
+    html += `<div class="unit-group-title">${esc(g.title)} <span class="muted" style="font-weight:400;font-size:0.78rem;">(${esc(g.pages)})</span></div>`;
+    html += `<div class="term-list">`;
+    for (const it of g.items) {
+      const isStar = !!state.starred[it.id];
+      const st = getCardStatus(it.id);
+      const regLabel = it.reg === "I" ? "Informal" : it.reg === "F" ? "Formal" : "Neutral";
+      html += `
+        <article class="term-card">
+          <div class="term-head">
+            <div>
+              <div class="term-title">${esc(it.term)}</div>
+              <div style="display:flex;gap:0.3rem;flex-wrap:wrap;margin-top:0.25rem;">
+                <span class="tag tag-type">${esc(it.type)}</span>
+                <span class="tag tag-${esc(it.reg)}">${regLabel}</span>
+                ${st === "mastered" ? `<span class="tag tag-ok">✓ Đã thuộc</span>` : ""}
+              </div>
+            </div>
+            <div style="display:flex;gap:0.25rem;align-items:center;">
+              <button class="btn btn-icon btn-sm" onclick="speak(${JSON.stringify(it.term).replace(/"/g,'&quot;')})" title="Nghe cụm từ">🔊</button>
+              <button class="star-btn ${isStar ? 'starred' : ''}" onclick="toggleStar('${it.id}')" title="Đánh dấu khó">${isStar ? '★' : '☆'}</button>
+            </div>
+          </div>
+          <div class="term-vi">${esc(it.vi)}</div>
+          <div class="term-en">${esc(it.en)}</div>
+          <div class="term-ex">
+            <span>“${esc(it.ex)}”</span>
+            <button class="btn btn-icon btn-sm" onclick="speak(${JSON.stringify(it.ex).replace(/"/g,'&quot;')})" title="Nghe ví dụ" style="flex-shrink:0;">▶️</button>
+          </div>
+        </article>
+      `;
+    }
+    html += `</div>`;
+  }
+  container.innerHTML = html;
+}
+
+function toggleStar(id) {
+  if (state.starred[id]) delete state.starred[id];
+  else state.starred[id] = true;
+  saveState();
+  renderBrowser();
+}
+
+/* =====================================================================
+   9. FLASHCARDS (SM-2)
+   ===================================================================== */
+let fcQueue = [];
+let fcIndex = 0;
+let fcFlipped = false;
+
+function loadFlashcardQueue() {
+  const scope = document.getElementById("fcUnitSelect").value;
+  if (scope === "due") fcQueue = getDueCards();
+  else if (scope === "starred") fcQueue = ALL_ITEMS.filter(it => state.starred[it.id]);
+  else if (scope === "all") fcQueue = [...ALL_ITEMS];
+  else if (scope.startsWith("u")) {
+    const uNum = Number(scope.slice(1));
+    fcQueue = ALL_ITEMS.filter(it => it.unit === uNum);
+  }
+  fcIndex = 0;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function sm2Update(cardId, quality) {
+  // quality: 1=Again, 2=Hard, 3=Good, 4=Easy
+  const prev = state.srs[cardId] || { interval: 0, ease: 2.5, reps: 0, due: 0 };
+  let { interval, ease, reps } = prev;
+  if (quality === 1) {
+    reps = 0;
+    interval = 1;
+    ease = Math.max(1.3, ease - 0.2);
+  } else if (quality === 2) {
+    reps = Math.max(1, reps);
+    interval = interval === 0 ? 1 : Math.round(interval * 1.2);
+    ease = Math.max(1.3, ease - 0.15);
+  } else if (quality === 3) {
+    reps += 1;
+    interval = reps === 1 ? 1 : reps === 2 ? 6 : Math.round(interval * ease);
+  } else if (quality === 4) {
+    reps += 1;
+    interval = reps === 1 ? 4 : Math.round(interval * ease * 1.3);
+    ease += 0.15;
+  }
+  state.srs[cardId] = {
+    interval,
+    ease: Number(ease.toFixed(2)),
+    reps,
+    due: Date.now() + interval * 86400000
+  };
+  saveState();
+  touchStreak();
+  updateBadges();
+}
+
+function previewInterval(cardId, quality) {
+  const prev = state.srs[cardId] || { interval: 0, ease: 2.5, reps: 0 };
+  if (quality === 1) return "1 ngày";
+  if (quality === 2) return (prev.interval === 0 ? 1 : Math.round(prev.interval * 1.2)) + " ngày";
+  if (quality === 3) {
+    const r = prev.reps + 1;
+    return (r === 1 ? 1 : r === 2 ? 6 : Math.round(prev.interval * prev.ease)) + " ngày";
+  }
+  const r = prev.reps + 1;
+  return (r === 1 ? 4 : Math.round(prev.interval * prev.ease * 1.3)) + " ngày";
+}
+
+function renderFlashcard() {
+  const stage = document.getElementById("fcStage");
+  const prog = document.getElementById("fcProgress");
+  if (!fcQueue.length || fcIndex >= fcQueue.length) {
+    prog.textContent = "Hoàn thành!";
+    stage.innerHTML = `
+      <div class="card" style="text-align:center;padding:2.5rem 1.5rem;">
+        <div style="font-size:2.4rem;margin-bottom:0.5rem;">🎉</div>
+        <h3 style="font-size:1.2rem;font-weight:700;">Bạn đã hoàn thành phiên ôn tập!</h3>
+        <p class="muted mt-1" style="font-size:0.88rem;">Tất cả thẻ đã được lên lịch lặp lại ngắt quãng SM-2.</p>
+        <button class="btn btn-primary mt-2" onclick="loadFlashcardQueue()">Ôn lại</button>
+      </div>
+    `;
+    return;
+  }
+
+  const card = fcQueue[fcIndex];
+  const mode = document.getElementById("fcModeSelect").value;
+  prog.textContent = `${fcIndex + 1} / ${fcQueue.length}`;
+
+  const regLabel = card.reg === "I" ? "Informal" : card.reg === "F" ? "Formal" : "Neutral";
+  const frontContent = mode === "cloze"
+    ? `<div class="fc-cloze">“${esc(makeCloze(card.ex, card.term))}”</div>
+       <div class="muted" style="font-size:0.82rem;">Gợi ý nghĩa: ${esc(card.vi)}</div>
+       <input type="text" id="fcClozeInput" class="fc-input" placeholder="Gõ đáp án rồi nhấn Enter hoặc Space..." ${fcFlipped ? "disabled" : ""}>`
+    : `<div class="fc-front-term">${esc(card.term)}</div>
+       <div style="display:flex;gap:0.35rem;justify-content:center;flex-wrap:wrap;">
+         <span class="tag tag-type">${esc(card.type)}</span>
+         <span class="tag tag-${esc(card.reg)}">${regLabel}</span>
+         <span class="tag tag-N">Unit ${card.unit}</span>
+       </div>`;
+
+  const backContent = fcFlipped ? `
+    <div class="fc-back">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <div>
+          <div class="term-vi" style="font-size:1.08rem;">${esc(card.vi)}</div>
+          <div class="term-en mt-1">${esc(card.en)}</div>
+        </div>
+        <button class="btn btn-icon btn-sm" onclick="speak(${JSON.stringify(card.term).replace(/"/g,'&quot;')})" title="Nghe (S)">🔊</button>
+      </div>
+      <div class="term-ex mt-2">
+        <span><strong>Đáp án:</strong> ${esc(card.term)} — “${esc(card.ex)}”</span>
+        <button class="btn btn-icon btn-sm" onclick="speak(${JSON.stringify(card.ex).replace(/"/g,'&quot;')})">▶️</button>
+      </div>
+    </div>
+  ` : "";
+
+  const controls = fcFlipped
+    ? `<div class="fc-ratings">
+         <button class="rate-btn rate-1" onclick="rateCard(1)">Again (1)<span>${previewInterval(card.id, 1)}</span></button>
+         <button class="rate-btn rate-2" onclick="rateCard(2)">Hard (2)<span>${previewInterval(card.id, 2)}</span></button>
+         <button class="rate-btn rate-3" onclick="rateCard(3)">Good (3)<span>${previewInterval(card.id, 3)}</span></button>
+         <button class="rate-btn rate-4" onclick="rateCard(4)">Easy (4)<span>${previewInterval(card.id, 4)}</span></button>
+       </div>`
+    : `<div class="mt-2" style="text-align:center;">
+         <button class="btn btn-primary" onclick="flipCard()">Lật thẻ (<span class="kbd" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">Space</span>)</button>
+       </div>`;
+
+  stage.innerHTML = `
+    <div class="fc-card">
+      <div class="flex-between" style="font-size:0.78rem;color:var(--text-muted);">
+        <span>Unit ${card.unit} • ${esc(card.unitTitle)}</span>
+        <button class="btn btn-sm" onclick="speak(${JSON.stringify(card.term).replace(/"/g,'&quot;')})">🔊 Nghe (S)</button>
+      </div>
+      <div style="margin:auto 0;padding:1rem 0;">
+        ${frontContent}
+        ${backContent}
+      </div>
+      <div class="muted" style="font-size:0.76rem;">Phím tắt: Space lật • 1–4 chấm SM-2 • S nghe phát âm</div>
+    </div>
+    ${controls}
+  `;
+
+  if (mode === "cloze" && !fcFlipped) {
+    const inp = document.getElementById("fcClozeInput");
+    if (inp) inp.focus();
+  }
+}
+
+function flipCard() {
+  if (fcFlipped || !fcQueue.length || fcIndex >= fcQueue.length) return;
+  fcFlipped = true;
+  renderFlashcard();
+}
+
+function rateCard(q) {
+  const card = fcQueue[fcIndex];
+  if (!card) return;
+  sm2Update(card.id, q);
+  if (q === 1) {
+    addError({
+      id: "c_" + card.id,
+      kind: "card",
+      label: `${card.term} (Unit ${card.unit})`,
+      prompt: card.ex,
+      answer: card.term,
+      exp: `${card.vi} — ${card.en}`
+    });
+  } else {
+    removeError("c_" + card.id);
+  }
+  fcIndex++;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+/* =====================================================================
+   10. EXERCISES (MCQ & Typing)
+   ===================================================================== */
+let quizQueue = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function startQuiz(customList) {
+  const mode = document.getElementById("quizModeSelect").value;
+  const base = customList || EXERCISES.filter(e => mode === "all" || e.type === mode);
+  quizQueue = [...base].sort(() => Math.random() - 0.5);
+  quizIdx = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const stage = document.getElementById("quizStage");
+  if (!quizQueue.length || quizIdx >= quizQueue.length) {
+    const pct = quizQueue.length ? Math.round((quizScore / quizQueue.length) * 100) : 0;
+    stage.innerHTML = `
+      <div class="card" style="text-align:center;padding:2.2rem;">
+        <div style="font-size:2.2rem;margin-bottom:0.4rem;">🏆</div>
+        <h3 style="font-size:1.2rem;font-weight:700;">Kết quả bài kiểm tra: ${quizScore} / ${quizQueue.length} (${pct}%)</h3>
+        <p class="muted mt-1" style="font-size:0.86rem;">Các câu làm sai đã được tự động lưu vào <strong>Ngân hàng lỗi</strong>.</p>
+        <button class="btn btn-primary mt-2" onclick="startQuiz()">Làm lại bộ câu hỏi</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = quizQueue[quizIdx];
+  let body = "";
+  if (q.type === "mcq") {
+    body = `<div class="mt-2">${q.options.map(opt => `
+      <button class="quiz-opt" onclick="checkMcq(this, ${JSON.stringify(opt).replace(/"/g,'&quot;')})">${esc(opt)}</button>
+    `).join("")}</div>`;
+  } else {
+    body = `
+      <div style="display:flex;gap:0.5rem;margin-top:0.85rem;flex-wrap:wrap;">
+        <input type="text" id="quizTypingInput" class="fc-input" style="margin:0;text-align:left;flex:1;" placeholder="Gõ đáp án..." onkeydown="if(event.key==='Enter')checkTyping()">
+        <button class="btn btn-primary" onclick="checkTyping()">Kiểm tra</button>
+      </div>
+    `;
+  }
+
+  stage.innerHTML = `
+    <div class="card">
+      <div class="flex-between mb-1">
+        <span class="tag tag-type">Unit ${q.u} • ${q.type.toUpperCase()}</span>
+        <span class="muted" style="font-size:0.82rem;">Câu ${quizIdx + 1} / ${quizQueue.length} • Điểm: ${quizScore}</span>
+      </div>
+      <div style="font-size:1.12rem;font-weight:600;margin-top:0.5rem;">${esc(q.prompt)}</div>
+      ${body}
+      <div id="quizFeedback" class="mt-2"></div>
+    </div>
+  `;
+  const ti = document.getElementById("quizTypingInput");
+  if (ti) ti.focus();
+}
+
+function handleQuizResult(isCorrect, userAns) {
+  const q = quizQueue[quizIdx];
+  quizAnswered = true;
+  touchStreak();
+  if (isCorrect) {
+    quizScore++;
+    removeError("e_" + q.id);
+  } else {
+    addError({
+      id: "e_" + q.id,
+      kind: "exercise",
+      label: `Bài tập Unit ${q.u}`,
+      prompt: q.prompt,
+      answer: q.answer,
+      exp: q.exp
+    });
+  }
+  const fb = document.getElementById("quizFeedback");
+  fb.innerHTML = `
+    <div style="padding:0.75rem;border-radius:8px;background:${isCorrect ? 'var(--success-soft)' : 'var(--danger-soft)'};color:${isCorrect ? 'var(--success)' : 'var(--danger)'};font-size:0.88rem;">
+      <strong>${isCorrect ? "✓ Chính xác!" : "✕ Chưa đúng!"}</strong> Đáp án: <strong>${esc(q.answer)}</strong><br>
+      <span style="color:var(--text);">${esc(q.exp)}</span>
+    </div>
+    <button class="btn btn-primary btn-sm mt-2" onclick="nextQuiz()">Câu tiếp theo →</button>
+  `;
+}
+
+function checkMcq(btn, chosen) {
+  if (quizAnswered) return;
+  const q = quizQueue[quizIdx];
+  const isOk = chosen.toLowerCase() === q.answer.toLowerCase();
+  document.querySelectorAll(".quiz-opt").forEach(b => {
+    b.disabled = true;
+    if (b.textContent.toLowerCase() === q.answer.toLowerCase()) b.classList.add("correct");
+    else if (b === btn && !isOk) b.classList.add("wrong");
+  });
+  handleQuizResult(isOk, chosen);
+}
+
+function checkTyping() {
+  if (quizAnswered) return;
+  const inp = document.getElementById("quizTypingInput");
+  const val = inp.value.trim();
+  const q = quizQueue[quizIdx];
+  inp.disabled = true;
+  handleQuizResult(val.toLowerCase() === q.answer.toLowerCase(), val);
+}
+
+function nextQuiz() {
+  quizIdx++;
+  quizAnswered = false;
+  renderQuiz();
+}
+
+/* =====================================================================
+   11. ERROR BANK
+   ===================================================================== */
+function renderErrorBank() {
+  const el = document.getElementById("errorBankList");
+  if (!state.errors.length) {
+    el.innerHTML = `<div class="card muted" style="text-align:center;padding:2rem;">Ngân hàng lỗi đang trống. Tuyệt vời! 🎉</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="term-list">` + state.errors.map(err => `
+    <div class="term-card">
+      <div class="term-head">
+        <div>
+          <span class="tag tag-danger" style="background:var(--danger-soft);color:var(--danger);">${err.kind === 'card' ? 'Flashcard' : 'Bài tập'}</span>
+          <div class="term-title mt-1">${esc(err.label)}</div>
+        </div>
+        <button class="btn btn-success btn-sm" onclick="removeError('${err.id}');renderErrorBank();">✓ Đã thuộc</button>
+      </div>
+      <div class="term-en">${esc(err.prompt)}</div>
+      <div class="term-vi">Đáp án: ${esc(err.answer)}</div>
+      <div class="muted" style="font-size:0.8rem;">${esc(err.exp)}</div>
+    </div>
+  `).join("") + `</div>`;
+}
+
+function practiceErrorBank() {
+  if (!state.errors.length) { showToast("Không có lỗi nào để luyện lại!"); return; }
+  const cardErrs = state.errors.filter(e => e.kind === "card").map(e => e.id.slice(2));
+  const list = ALL_ITEMS.filter(it => cardErrs.includes(it.id));
+  if (list.length) {
+    fcQueue = list;
+    fcIndex = 0;
+    fcFlipped = false;
+    switchTab("flashcards");
+  } else {
+    showToast("Chuyển sang Bài tập để làm lại các câu sai.");
+    const exErrs = state.errors.filter(e => e.kind === "exercise").map(e => e.id.slice(2));
+    const qList = EXERCISES.filter(x => exErrs.includes(x.id));
+    switchTab("exercises");
+    startQuiz(qList.length ? qList : EXERCISES);
+  }
+}
+
+function clearErrorBank() {
+  state.errors = [];
+  saveState();
+  updateBadges();
+  renderErrorBank();
+  showToast("Đã xóa toàn bộ Ngân hàng lỗi.");
+}
+
+/* =====================================================================
+   12. SYNC, EXPORT (Anki CSV/TSV UTF-8 BOM, Obsidian MD, JSON Merge)
+   ===================================================================== */
+function renderSyncInfo() {
+  const c = state.customItems ? state.customItems.length : 0;
+  document.getElementById("customDeckInfo").textContent =
+    `Hiện có ${ALL_ITEMS.length} mục từ vựng trong kho (${c} mục nhập thêm qua Module Slot JSON).`;
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function getScopedItems(scope) {
+  if (scope === "all") return ALL_ITEMS;
+  const u = Number(scope.slice(1));
+  return ALL_ITEMS.filter(it => it.unit === u);
+}
+
+function exportAnki(ext) {
+  const scope = document.getElementById("exportAnkiScope").value;
+  const fmt = document.getElementById("exportAnkiFormat").value;
+  const sep = ext === "tsv" ? "\t" : ",";
+  const qCell = v => {
+    const s = String(v || "").replace(/\r?\n/g, " ");
+    return ext === "tsv" ? s.replace(/\t/g, " ") : `"${s.replace(/"/g, '""')}"`;
+  };
+
+  const items = getScopedItems(scope);
+  const rows = [];
+  if (fmt === "review") {
+    rows.push(["Front", "Back", "Example", "Register", "Unit", "Tags"].map(qCell).join(sep));
+    items.forEach(it => {
+      rows.push([
+        it.term,
+        `${it.vi} — ${it.en}`,
+        it.ex,
+        it.reg,
+        `Unit ${it.unit}`,
+        `EPViU_Adv_2e Unit_${it.unit} ${it.type} reg_${it.reg}`
+      ].map(qCell).join(sep));
+    });
+  } else {
+    rows.push(["ClozeText", "Answer", "EN_Def", "VI_Def", "Example", "Tags"].map(qCell).join(sep));
+    items.forEach(it => {
+      rows.push([
+        makeCloze(it.ex, it.term),
+        it.term,
+        it.en,
+        it.vi,
+        it.ex,
+        `EPViU_Adv_2e Unit_${it.unit} cloze`
+      ].map(qCell).join(sep));
+    });
+  }
+
+  const BOM = "\uFEFF";
+  downloadFile(`epviu_adv_2e_${scope}_${fmt}.${ext}`, BOM + rows.join("\n"), "text/plain;charset=utf-8");
+  showToast(`Đã xuất file ${ext.toUpperCase()} (${items.length} thẻ)!`);
+}
+
+function exportObsidian() {
+  const scope = document.getElementById("exportObsidianScope").value;
+  const items = getScopedItems(scope);
+  const unitLabel = scope === "all" ? "Units 1-32" : `Unit ${scope.slice(1)}`;
+  let md = `---\nbook: "English Phrasal Verbs in Use Advanced"\nedition: "2nd Ed. 2017"\nunit: "${unitLabel}"\ntags:\n  - english/phrasal-verbs\n  - epviu-advanced-2e\n---\n\n# ${unitLabel}\n\n`;
+  md += `| Phrasal Verb | Type | Reg | Meaning (VI) | Definition (EN) | Example |\n`;
+  md += `| --- | --- | --- | --- | --- | --- |\n`;
+  items.forEach(it => {
+    md += `| **${it.term}** | \`${it.type}\` | ${it.reg} | ${it.vi} | ${it.en} | *${it.ex}* |\n`;
+  });
+  md += `\n> [!tip] Ghi chú ôn tập\n> Dùng thẻ Flashcard SM-2 trong **Phrasal Verbs Studio** để ôn tập và đồng bộ.\n`;
+
+  downloadFile(`EPViU_Adv_2e_${scope}.md`, md, "text/markdown;charset=utf-8");
+  showToast("Đã xuất file Obsidian Markdown (.md)!");
+}
+
+function exportJSON() {
+  const payload = {
+    app: "Phrasal Verbs Studio — EPViU Advanced (2e)",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    state
+  };
+  downloadFile("epviu_adv_2e_backup.json", JSON.stringify(payload, null, 2), "application/json");
+  showToast("Đã xuất file backup JSON!");
+}
+
+function importJSON(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      const inc = data.state || data;
+      if (inc.srs) Object.assign(state.srs, inc.srs);
+      if (inc.starred) Object.assign(state.starred, inc.starred);
+      if (Array.isArray(inc.errors)) {
+        inc.errors.forEach(er => { if (!state.errors.some(x => x.id === er.id)) state.errors.push(er); });
+      }
+      if (Array.isArray(inc.customItems)) {
+        inc.customItems.forEach(it => {
+          if (it && it.id && !state.customItems.some(x => x.id === it.id)) state.customItems.push(it);
+        });
+      }
+      if (inc.streak && inc.streak.count > state.streak.count) state.streak = inc.streak;
+      saveState();
+      buildItems();
+      updateBadges();
+      renderDashboard();
+      renderSyncInfo();
+      showToast("Đã nhập & gộp dữ liệu JSON thành công!");
+    } catch (err) {
+      showToast("File JSON không hợp lệ.");
+    }
+    evt.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function resetAllProgress() {
+  state.srs = {};
+  state.starred = {};
+  state.errors = [];
+  state.streak = { count: 0, lastDate: null };
+  saveState();
+  updateBadges();
+  renderDashboard();
+  showToast("Đã đặt lại toàn bộ tiến độ học tập.");
+}
+
+/* =====================================================================
+   13. INITIALIZATION & EVENTS
+   ===================================================================== */
+function init() {
+  loadState();
+  buildItems();
+  applyTheme();
+  populateDropdowns();
+  updateBadges();
+  renderDashboard();
+
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveState();
+    applyTheme();
+  });
+
+  document.getElementById("navTabs").addEventListener("click", e => {
+    const btn = e.target.closest(".tab-btn");
+    if (btn) switchTab(btn.dataset.tab);
+  });
+
+  ["filterSection", "filterUnit", "filterReg", "filterType", "filterStatus"].forEach(id => {
+    document.getElementById(id).addEventListener("change", renderBrowser);
+  });
+
+  document.getElementById("globalSearch").addEventListener("input", () => {
+    if (!document.getElementById("view-browser").classList.contains("active")) switchTab("browser");
+    renderBrowser();
+  });
+
+  document.getElementById("fcUnitSelect").addEventListener("change", loadFlashcardQueue);
+  document.getElementById("fcModeSelect").addEventListener("change", renderFlashcard);
+  document.getElementById("quizModeSelect").addEventListener("change", () => startQuiz());
+
+  // Global keyboard shortcuts
+  document.addEventListener("keydown", e => {
+    const tag = (e.target.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select";
+
+    if (e.key === "/" && !typing) {
+      e.preventDefault();
+      document.getElementById("globalSearch").focus();
+      return;
+    }
+
+    if (document.getElementById("view-flashcards").classList.contains("active")) {
+      if (e.key === " " && !typing) {
+        e.preventDefault();
+        if (!fcFlipped) flipCard();
+      } else if (e.key.toLowerCase() === "s" && !typing) {
+        const c = fcQueue[fcIndex];
+        if (c) speak(c.term);
+      } else if (fcFlipped && ["1","2","3","4"].includes(e.key) && !typing) {
+        rateCard(Number(e.key));
+      } else if (e.key === "Enter" && e.target.id === "fcClozeInput") {
+        flipCard();
+      }
+    }
+  });
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
